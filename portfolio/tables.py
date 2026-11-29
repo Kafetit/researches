@@ -42,9 +42,12 @@ def render_table(table: Table) -> str:
         cells = [f'<th scope="row">{escape(row[0].strip())}</th>'] if row else []
         for c in row[1:]:
             v = _fmt(c, table.decimals)
-            cls = ' class="num"' if v and _is_num(v) else ""
+            # Numbers right-align; short labels (Yes/No, "1962–2026") align with them.
+            cls = ' class="num"' if v and _is_num(v) else (' class="short"' if v and len(v) <= 12 else "")
             cells.append(f"<td{cls}>{escape(v)}</td>")
-        out.append(f"<tr>{''.join(cells)}</tr>")
+        # A row with an empty label continues the row above (e.g. standard errors under coefficients).
+        cls = ' class="se"' if row and not row[0].strip() else ""
+        out.append(f"<tr{cls}>{''.join(cells)}</tr>")
     out.append("</tbody></table></div>")
     if table.notes:
         out.append(f'<p class="table-notes">{escape(table.notes)}</p>')

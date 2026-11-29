@@ -27,7 +27,7 @@ def test_numeric_cells_right_aligned(tmp_path):
 
 def test_non_numeric_cell_not_num(tmp_path):
     html = make(tmp_path, "a,b\nx,Yes\n")
-    assert "<td>Yes</td>" in html
+    assert "<td class=\"short\">Yes</td>" in html and "num" not in html.split("<tbody>")[1]
 
 
 def test_decimals_rounding(tmp_path):
@@ -61,3 +61,15 @@ def test_currency_and_multiples_right_aligned(tmp_path):
     html = make(tmp_path, "a,b,c,d,e\nx,$22,−$31B,14x,\"1,234\"\n")
     for v in ["$22", "−$31B", "14x", "1,234"]:
         assert f'<td class="num">{v}</td>' in html
+
+
+def test_standard_error_rows_marked(tmp_path):
+    html = make(tmp_path, "v,(1)\nCore,+0.171***\n,(0.035)\n")
+    assert '<tr class="se"><th scope="row"></th><td class="num">(0.035)</td></tr>' in html
+    assert '<tr><th scope="row">Core</th>' in html
+
+
+def test_short_text_cells_align_with_numbers(tmp_path):
+    html = make(tmp_path, "a,b,c\nCountry FE,Yes,Anchored on a long explanatory sentence\n")
+    assert '<td class="short">Yes</td>' in html
+    assert "<td>Anchored on a long explanatory sentence</td>" in html
