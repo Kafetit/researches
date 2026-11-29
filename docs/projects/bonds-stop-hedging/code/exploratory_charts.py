@@ -56,7 +56,7 @@ bins = [0, 1.5, 2, 2.5, 3, 4, 5, 7, 15]
 bm = q.groupby(pd.cut(q["core_yoy"], bins))[["core_yoy", "rc_daily_quarter"]].mean().dropna()
 ax.plot(bm["core_yoy"], bm["rc_daily_quarter"], color="black", lw=1.6, marker="s", ms=4, label="Average within inflation bins")
 ax.axhline(0, color=GREY, lw=0.6); ax.set_xlabel("Core CPI inflation, % y/y"); ax.set_ylabel("Correlation of daily returns within the quarter")
-ax.legend(frameon=False, fontsize=8); ax.set_title("Exhibit 5 (draft). Quarterly stock-bond correlation vs. core inflation", loc="left", fontsize=10)
+ax.legend(frameon=False, fontsize=8); ax.set_title("Exhibit 5. Quarterly stock-bond correlation vs. core inflation", loc="left", fontsize=10)
 fig.text(0.01, 0.01, "259 non-overlapping quarters, 1962Q1–2026Q3. Sources: Yahoo Finance, FRED; author's calculations.", fontsize=6.5, color="#555")
 fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(os.path.join(OUT, "exh5_scatter_quarterly_vs_core.png")); plt.close(fig)
 print("charts saved")

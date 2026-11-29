@@ -15,6 +15,7 @@ from .tables import render_table
 
 # Templates and static assets ship with the code; content (site.yaml, projects/) comes from `root`.
 APP_DIR = Path(__file__).resolve().parent.parent
+KEEP_IN_OUTPUT = ("CNAME",)
 
 
 class _Publisher:
@@ -129,6 +130,10 @@ def build_site(root: Path, out: Path) -> None:
     tmp.mkdir()
     try:
         _render_all(root, tmp)
+        # Files GitHub Pages reads that the build doesn't create (e.g. a custom domain) carry over.
+        for keep in KEEP_IN_OUTPUT:
+            if (out / keep).is_file():
+                shutil.copy2(out / keep, tmp / keep)
         if out.exists():
             shutil.rmtree(out)
         os.replace(tmp, out)

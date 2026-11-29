@@ -105,3 +105,27 @@ def test_repo_prefix_resolves_in_project_folder(tmp_path):
     edit_project(root, "demo", downloads=[{"file": "repo:model.xlsx", "label": "Model"}])
     p = load_projects(root)[0]
     assert p.downloads[0].path == (root / "projects/demo/model.xlsx").resolve()
+
+
+def test_list_item_missing_file_is_config_error(tmp_path):
+    root = copy_fixture(tmp_path)
+    edit_project(root, "demo", figures=[{"caption": "no file"}])
+    with pytest.raises(ConfigError) as e:
+        load_projects(root)
+    assert "demo" in str(e.value) and "figures[0]" in str(e.value) and "file" in str(e.value)
+
+
+def test_download_missing_label_is_config_error(tmp_path):
+    root = copy_fixture(tmp_path)
+    edit_project(root, "demo", downloads=[{"file": "paper.pdf"}])
+    with pytest.raises(ConfigError) as e:
+        load_projects(root)
+    assert "downloads[0]" in str(e.value) and "label" in str(e.value)
+
+
+def test_non_numeric_order_is_config_error(tmp_path):
+    root = copy_fixture(tmp_path)
+    edit_project(root, "demo", order="first")
+    with pytest.raises(ConfigError) as e:
+        load_projects(root)
+    assert "demo" in str(e.value) and "order" in str(e.value)

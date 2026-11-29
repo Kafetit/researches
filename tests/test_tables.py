@@ -73,3 +73,14 @@ def test_short_text_cells_align_with_numbers(tmp_path):
     html = make(tmp_path, "a,b,c\nCountry FE,Yes,Anchored on a long explanatory sentence\n")
     assert '<td class="short">Yes</td>' in html
     assert "<td>Anchored on a long explanatory sentence</td>" in html
+
+
+def test_non_utf8_csv_is_config_error(tmp_path):
+    import pytest
+    from portfolio.config import ConfigError
+
+    p = tmp_path / "t.csv"
+    p.write_bytes("a,b\nCaf\xe9 \x96 x,1\n".encode("latin-1"))
+    with pytest.raises(ConfigError) as e:
+        render_table(Table(p, "T"))
+    assert "t.csv" in str(e.value) and "UTF-8" in str(e.value)

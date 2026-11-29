@@ -5,7 +5,7 @@ import csv
 import re
 from html import escape
 
-from .config import Table
+from .config import ConfigError, Table
 
 # Optional sign and $, digits (with thousands commas), optional decimals, optional %/x/B/M,
 # optional stars,
@@ -26,8 +26,13 @@ def _fmt(cell: str, decimals: int | None) -> str:
 
 
 def render_table(table: Table) -> str:
-    with open(table.path, newline="", encoding="utf-8-sig") as f:
-        rows = [r for r in csv.reader(f) if any(c.strip() for c in r)]
+    try:
+        with open(table.path, newline="", encoding="utf-8-sig") as f:
+            rows = [r for r in csv.reader(f) if any(c.strip() for c in r)]
+    except UnicodeDecodeError:
+        raise ConfigError(
+            f"table {table.path.name} is not UTF-8 text. In Excel use Save As > 'CSV UTF-8 (Comma delimited)'."
+        ) from None
     header, body = (rows[0], rows[1:]) if rows else ([], [])
 
     out = ['<figure class="table">']

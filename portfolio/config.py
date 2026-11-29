@@ -151,6 +151,20 @@ class _Resolver:
         return self._check(self.project_dir / str(given), str(given))
 
 
+def _items(slug: str, data: dict, key: str, required: tuple[str, ...]) -> list[dict]:
+    """Return data[key] as a list of mappings, each with the required keys, or raise ConfigError."""
+    items = data.get(key) or []
+    if not isinstance(items, list):
+        raise ConfigError(f"project '{slug}': '{key}' must be a list")
+    for i, item in enumerate(items):
+        if not isinstance(item, dict):
+            raise ConfigError(f"project '{slug}': {key}[{i}] must be a mapping like {{file: ...}}")
+        for k in required:
+            if item.get(k) in (None, ""):
+                raise ConfigError(f"project '{slug}': {key}[{i}] needs '{k}'")
+    return items
+
+
 def _load_project(project_dir: Path) -> Project | None:
     slug = project_dir.name
     data = _read_yaml(project_dir / "project.yaml", f"project '{slug}'")
@@ -171,13 +185,18 @@ def _load_project(project_dir: Path) -> Project | None:
         raise ConfigError(f"project '{slug}': source folder not found: {data.get('source')}")
     r = _Resolver(slug, source.resolve(), project_dir)
 
+    try:
+        order = int(data.get("order", 999))
+    except (TypeError, ValueError):
+        raise ConfigError(f"project '{slug}': 'order' must be a whole number, got {data.get('order')!r}") from None
+
     head = data["headline_figure"]
     if not isinstance(head, dict) or "file" not in head:
         raise ConfigError(f"project '{slug}': headline_figure needs a 'file'")
 
     code: list[CodeFile] = []
     seen: dict[Path, CodeFile] = {}
-    for item in data.get("code") or []:
+    for i, item in enumerate(data.get("code") or []):
         if isinstance(item, str):
             matches = sorted(glob.glob(str(project_dir / item)))
             if not matches:
@@ -188,6 +207,8 @@ def _load_project(project_dir: Path) -> Project | None:
                     seen[p] = CodeFile(p)
                     code.append(seen[p])
         else:
+            if not isinstance(item, dict) or not item.get("file"):
+                raise ConfigError(f"project '{slug}': code[{i}] needs 'file' (or use a glob string)")
             p = r.repo(item["file"])
             desc = str(item.get("description", ""))
             if p in seen:
@@ -202,7 +223,7 @@ def _load_project(project_dir: Path) -> Project | None:
         title=str(data["title"]),
         label=str(data["label"]),
         date=str(data.get("date", "")),
-        order=int(data.get("order", 999)),
+        order=order,
         tools=[str(t) for t in data.get("tools") or []],
         one_liner=str(data["one_liner"]),
         question=str(glance["question"]),
@@ -210,14 +231,14 @@ def _load_project(project_dir: Path) -> Project | None:
         findings=[str(f) for f in glance["findings"]],
         headline=Figure(r.src(head["file"]), str(head.get("caption", ""))),
         paper=r.src(data["paper"]),
-        figures=[Figure(r.src(f["file"]), str(f.get("caption", ""))) for f in data.get("figures") or []],
+        figures=[Figure(r.src(f["file"]), str(f.get("caption", ""))) for f in _items(slug, data, "figures", ("file",))],
         tables=[
             Table(r.repo(t["file"]), str(t.get("title", "")), str(t.get("notes", "")), t.get("decimals"))
-            for t in data.get("tables") or []
+            for t in _items(slug, data, "tables", ("file",))
         ],
         code=code,
-        downloads=[Download(r.src(d["file"]), str(d["label"])) for d in data.get("downloads") or []],
-        data_sources=[Link(str(d["name"]), str(d["url"])) for d in data.get("data_sources") or []],
+        downloads=[Download(r.src(d["file"]), str(d["label"])) for d in _items(slug, data, "downloads", ("file", "label"))],
+        data_sources=[Link(str(d["name"]), str(d["url"])) for d in _items(slug, data, "data_sources", ("name", "url"))],
         data_note=str(data.get("data_note", "")),
         disclaimer=str(data.get("disclaimer", "")),
         summary_html=markdown.markdown(summary.read_text(encoding="utf-8")) if summary.is_file() else "",

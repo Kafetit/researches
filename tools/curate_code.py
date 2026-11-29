@@ -1,7 +1,7 @@
 """Copy the analysis scripts shown on the site into projects/<slug>/code/.
 
-Re-runnable. Logic is never changed; only Intel's hard-coded sandbox paths are
-rewritten to paths relative to the project folder.
+Re-runnable. Logic is never changed: Intel's hard-coded sandbox paths are rewritten
+to paths relative to the project folder, and working-note wording (WORDING) is removed.
 """
 from pathlib import Path
 import shutil
@@ -16,6 +16,14 @@ INTEL_FILES = {
     "model": ["hist.py", "proj.py", "val.py", "val2.py"],
     "charts": ["quant.py", "charts2.py", "cover.py", "val2_chart.py", "run.py"],
 }
+# Working-note wording reworded in published copies (code and Excel model).
+WORDING = [
+    ("DRAFT 12-month price target", "12-month price target"),
+    (" Pending Tony's review", ""),
+    ("Football field and draft price target", "Football field and price target"),
+    ('f"Draft target ${PT}"', 'f"Target ${PT}"'),
+    ("Exhibit 5 (draft). ", "Exhibit 5. "),
+]
 # Longest prefixes first.
 INTEL_PATHS = [
     ("/mnt/project-files/intel-report/step8-report/charts_v2/", "06_Charts/"),
@@ -26,6 +34,12 @@ INTEL_PATHS = [
     ("/tmp/build/recalc/m.xlsx", "02_Financial_Model/Intel_Financial_Model_2026-04-24.xlsx"),
     ("/tmp/q/", "07_Build_Scripts/charts/"),
 ]
+
+
+def reword(text: str) -> str:
+    for old, new in WORDING:
+        text = text.replace(old, new)
+    return text
 
 
 def fresh(dir_: Path) -> Path:
@@ -39,7 +53,7 @@ def main() -> None:
     out = fresh(REPO / "projects/bonds-stop-hedging/code")
     for f in sorted((BONDS / "scripts").glob("*.py")):
         if f.name not in BONDS_SKIP:
-            shutil.copy2(f, out / f.name)
+            (out / f.name).write_text(reword(f.read_text(encoding="utf-8")), encoding="utf-8")
 
     base = fresh(REPO / "projects/intel-initiation/code")
     for sub, names in INTEL_FILES.items():
@@ -48,8 +62,7 @@ def main() -> None:
             text = (INTEL / "07_Build_Scripts" / sub / name).read_text(encoding="utf-8")
             for old, new in INTEL_PATHS:
                 text = text.replace(old, new)
-            text = text.replace('"DRAFT 12-month price target"', '"12-month price target"')
-            text = text.replace(" Pending Tony's review", "")
+            text = reword(text)
             leftover = [m for m in ("/mnt/", "/tmp/") if m in text]
             if leftover:
                 raise SystemExit(f"{sub}/{name}: unmapped path prefix {leftover}")
@@ -58,10 +71,6 @@ def main() -> None:
     out = fresh(REPO / "projects/external-debt-market-cap/code")
     shutil.copy2(EC204 / "research_do-file.do", out / "research_do-file.do")
     print("Curated code copied.")
-
-
-if __name__ == "__main__":
-    main()
 
 
 def clean_intel_model() -> None:
@@ -74,22 +83,16 @@ def clean_intel_model() -> None:
 
     src = INTEL / "02_Financial_Model/Intel_Financial_Model_2026-04-24.xlsx"
     dst = REPO / "projects/intel-initiation/downloads/Intel_Financial_Model_2026-04-24.xlsx"
-    swaps = [
-        ("DRAFT 12-month price target", "12-month price target"),
-        ("Anchored on SOTP; cross-checked with exit DCF and P/E. Pending Tony's review",
-         "Anchored on SOTP; cross-checked with exit DCF and P/E."),
-    ]
     with zipfile.ZipFile(src) as zin, zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as zout:
         for item in zin.infolist():
             data = zin.read(item.filename)
             if item.filename.startswith("xl/") and item.filename.endswith(".xml"):
                 text = data.decode("utf-8")
-                for old, new in swaps:
-                    text = text.replace(old, new)
-                data = text.encode("utf-8")
+                data = reword(text).encode("utf-8")
             zout.writestr(item, data)
     print("Cleaned Excel model copied.")
 
 
 if __name__ == "__main__":
+    main()
     clean_intel_model()

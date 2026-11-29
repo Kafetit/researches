@@ -74,3 +74,12 @@ def test_bonds_data_note(out):
 def test_intel_disclaimer(out):
     html = (out / "projects/intel-initiation/index.html").read_text()
     assert "Educational exercise. Not investment advice." in html
+
+
+def test_no_draft_wording_published(out):
+    for p in list((out / "projects").rglob("code/*")):
+        if p.suffix in {".py", ".do"}:
+            assert "draft" not in p.read_text(encoding="utf-8").lower(), p.name
+    xlsx = next((out / "projects/intel-initiation/files").glob("*.xlsx"))
+    with zipfile.ZipFile(xlsx) as z:
+        assert not any(b"draft" in z.read(n).lower() for n in z.namelist())

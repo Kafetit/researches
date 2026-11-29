@@ -161,3 +161,11 @@ def test_prev_next_links(repo, tmp_path):
     assert "../bare/index.html" in demo
     bare = (out / "projects/bare/index.html").read_text()
     assert "../demo/index.html" in bare
+
+
+def test_custom_domain_file_survives_rebuild(repo, tmp_path):
+    out = tmp_path / "docs"
+    build_site(repo, out)
+    (out / "CNAME").write_text("research.example.com\n")
+    build_site(repo, out)
+    assert (out / "CNAME").read_text() == "research.example.com\n"

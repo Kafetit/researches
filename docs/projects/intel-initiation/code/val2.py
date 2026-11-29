@@ -24,7 +24,7 @@ for y,(l,a,b,base) in zip(yp,bars):
     ax.annotate(f"${b:.0f}",(b,y),xytext=(4,0),textcoords="offset points",ha="left",va="center",fontsize=8,color="#191919")
     if base is not None: ax.plot([base,base],[y-0.25,y+0.25],color="#191919",lw=2)
 ax.set_ylim(-0.6,len(bars)-0.1); ax.axvline(price,color="#ec4647",lw=1.5,ls="--"); ax.annotate(f"Price ${price:.2f}",(price,len(bars)-0.4),xytext=(4,0),textcoords="offset points",fontsize=8,color="#191919")
-ax.axvline(PT,color="#191919",lw=1.5,ls=":"); ax.annotate(f"Draft target ${PT}",(PT,len(bars)-0.4),xytext=(-4,0),textcoords="offset points",ha="right",fontsize=8,color="#191919")
+ax.axvline(PT,color="#191919",lw=1.5,ls=":"); ax.annotate(f"Target ${PT}",(PT,len(bars)-0.4),xytext=(-4,0),textcoords="offset points",ha="right",fontsize=8,color="#191919")
 ax.set_yticks(yp); ax.set_yticklabels([b[0] for b in bars],fontsize=8.5,color="#666666")
 ax.tick_params(axis="x",colors="#666666"); ax.grid(axis="x",color="#e7e7e7",lw=0.6); ax.set_axisbelow(True)
 ax.set_xlim(-5,125); ax.set_xlabel("Value per share ($)",color="#666666")
@@ -127,7 +127,7 @@ for i,p in enumerate([0.25,0.5,0.25]): c=ws.cell(r,2+i,p); c.font=T(color="0000F
 r+=1; ws.cell(r,1,"Probability-weighted value per share ($)").font=T(bold=True); x=ws.cell(r,2,f"=SUMPRODUCT(B{s0+7}:D{s0+7},B{pwrow}:D{pwrow})"); x.number_format="0.00"; x.font=T(bold=True)
 r+=1
 ws.cell(r,1,"Foundry: bear $0 (losses offset asset value), base ~0.5x net PP&E ($50B), bull ~1x net PP&E ($105B) if 14A wins a major customer.").font=T(italic=True,size=9); r+=2
-hdr("Football field and draft price target ($/share)",["Low","Base","High"])
+hdr("Football field and price target ($/share)",["Low","Base","High"])
 for l,a,b,base in bars:
     ws.cell(r,1,l).font=T(); ws.cell(r,2,round(a,1)).font=T(); ws.cell(r,3,round(base,1) if base else "").font=T(); ws.cell(r,4,round(b,1)).font=T(); r+=1
 put("12-month price target",55,"0.00",True,"Anchored on SOTP; cross-checked with exit DCF and P/E.")
