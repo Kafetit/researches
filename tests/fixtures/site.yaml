@@ -1,0 +1,7 @@
+name: Test Person
+headline: Research in tests
+bio: "TODO(owner): write a bio"
+links:
+  - {name: Email, url: "TODO(owner)"}
+  - {name: GitHub, url: "https://github.com/example"}
+cv: "TODO(owner)"

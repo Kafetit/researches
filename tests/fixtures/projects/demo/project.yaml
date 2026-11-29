@@ -1,0 +1,26 @@
+title: Demo Project
+label: Working paper
+date: 2026-11
+order: 1
+tools: [Python]
+source: ../../source
+one_liner: A demo one-liner.
+at_a_glance:
+  question: Does it work?
+  approach: Testing.
+  findings: [It works, It is tested]
+headline_figure: {file: fig.png, caption: The headline}
+paper: paper.pdf
+figures:
+  - {file: fig.png, caption: Fig one}
+tables:
+  - {file: tables/t.csv, title: Table 1, notes: Some notes}
+code:
+  - "code/*.py"
+  - {file: code/a.py, description: Does a}
+downloads:
+  - {file: paper.pdf, label: Paper copy}
+data_sources:
+  - {name: FRED, url: "https://fred.stlouisfed.org"}
+data_note: Data not redistributed.
+disclaimer: Not advice.

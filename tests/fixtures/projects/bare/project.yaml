@@ -1,0 +1,12 @@
+title: Bare Project
+label: Course paper
+date: 2026-04
+order: 2
+source: ../../source
+one_liner: Bare minimum.
+at_a_glance:
+  question: Q?
+  approach: A.
+  findings: [F]
+headline_figure: {file: fig.png, caption: Headline}
+paper: paper.pdf
