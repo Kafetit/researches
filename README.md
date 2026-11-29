@@ -2,7 +2,7 @@
 
 Includes my researches on macro and stocks, mostly done by quantitative and fundamentals analysis methods.
 
-A static website that presents research projects to employers. Each project gets a page that can be
+A static website that presents research projects. Each project gets a page that can be
 read in about 60 seconds (the question, approach, key findings and a headline chart), with the full
 paper, figures, tables and code one click away.
 
