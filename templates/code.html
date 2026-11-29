@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block description %}{{ file.name }}: code for {{ project.title }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ root }}static/code.css">{% endblock %}
+{% block main %}
+<p class="back"><a href="../index.html#code">&larr; {{ project.title }}</a></p>
+<header class="code-header">
+  <h1><code>{{ file.name }}</code></h1>
+  {% if file.description %}<p class="lede">{{ file.description }}</p>{% endif %}
+  <p class="actions"><a class="btn" href="{{ file.raw }}" download="{{ file.name }}">Download file</a></p>
+</header>
+<div class="code-view">{{ body | safe }}</div>
+{% endblock %}

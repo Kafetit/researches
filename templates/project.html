@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block description %}{{ project.one_liner }}{% endblock %}
+{% block main %}
+<p class="back"><a href="{{ root }}index.html#projects">&larr; All projects</a></p>
+<article class="project">
+  <header class="project-header">
+    <p class="meta"><span class="badge">{{ project.label }}</span>{% if project.date %}<span>{{ project.date }}</span>{% endif %}{% if project.tools %}<span>{{ project.tools | join(" · ") }}</span>{% endif %}</p>
+    <h1>{{ project.title }}</h1>
+    <p class="lede">{{ project.one_liner }}</p>
+    <p class="actions">
+      <a class="btn btn-primary" href="files/{{ paper }}" target="_blank" rel="noopener">Read the paper (PDF)</a>
+      {% if code %}<a class="btn" href="#code">Code</a>{% endif %}
+      {% for file, label, kind in downloads %}<a class="btn" href="files/{{ file }}" download>{{ label }}</a>{% endfor %}
+    </p>
+  </header>
+
+  <section id="glance" class="glance">
+    <h2 class="section-title">At a glance</h2>
+    <div class="glance-grid">
+      <div class="glance-text">
+        <dl>
+          <dt>Question</dt><dd>{{ project.question }}</dd>
+          <dt>Approach</dt><dd>{{ project.approach }}</dd>
+        </dl>
+        <h3>Key findings</h3>
+        <ul class="findings">
+        {% for f in project.findings %}<li>{{ f }}</li>{% endfor %}
+        </ul>
+      </div>
+      <figure class="headline-figure">
+        <a href="files/{{ headline }}" class="zoom"><img src="files/{{ headline }}" alt="{{ project.headline.caption or project.title }}"></a>
+        {% if project.headline.caption %}<figcaption>{{ project.headline.caption }}</figcaption>{% endif %}
+      </figure>
+    </div>
+    {% if project.summary_html %}<div class="summary">{{ project.summary_html | safe }}</div>{% endif %}
+  </section>
+
+  {% if figures %}
+  <section id="figures">
+    <h2 class="section-title">Figures</h2>
+    <div class="gallery">
+    {% for file, caption in figures %}
+      <figure>
+        <a href="files/{{ file }}" class="zoom"><img src="files/{{ file }}" alt="{{ caption }}" loading="lazy"></a>
+        {% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}
+      </figure>
+    {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if tables %}
+  <section id="tables">
+    <h2 class="section-title">Tables</h2>
+    {% for t in tables[:2] %}{{ t | safe }}{% endfor %}
+    {% if tables | length > 2 %}
+    <details class="more-tables">
+      <summary>More tables ({{ tables | length - 2 }})</summary>
+      {% for t in tables[2:] %}{{ t | safe }}{% endfor %}
+    </details>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if code %}
+  <section id="code">
+    <h2 class="section-title">Code</h2>
+    <ul class="code-list">
+    {% for c in code %}
+      <li><a href="code/{{ c.page }}"><code>{{ c.name }}</code></a>{% if c.description %}<span>{{ c.description }}</span>{% endif %}</li>
+    {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if downloads %}
+  <section id="downloads">
+    <h2 class="section-title">Downloads</h2>
+    <ul class="code-list">
+    {% for file, label, kind in downloads %}<li><a href="files/{{ file }}" download>{{ label }}</a><span>{{ kind }}</span></li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if project.data_note or project.data_sources %}
+  <section id="data">
+    <h2 class="section-title">Data</h2>
+    {% if project.data_note %}<p>{{ project.data_note }}</p>{% endif %}
+    {% if project.data_sources %}
+    <ul class="sources">{% for d in project.data_sources %}<li><a href="{{ d.url }}" target="_blank" rel="noopener">{{ d.name }}</a></li>{% endfor %}</ul>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if project.disclaimer %}<p class="disclaimer">{{ project.disclaimer }}</p>{% endif %}
+
+  <nav class="pager">
+    {% if prev %}<a href="../{{ prev.slug }}/index.html" class="prev"><span>Previous</span>{{ prev.title }}</a>{% else %}<span></span>{% endif %}
+    {% if next %}<a href="../{{ next.slug }}/index.html" class="next"><span>Next</span>{{ next.title }}</a>{% endif %}
+  </nav>
+</article>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}static/lightbox.js" defer></script>{% endblock %}

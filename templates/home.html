@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="intro">
+  <h1>{{ site.name }}</h1>
+  {% if site.headline %}<p class="headline">{{ site.headline }}</p>{% endif %}
+  {% if site.bio %}<p class="bio">{{ site.bio }}</p>{% endif %}
+  {% if site.links or cv %}
+  <p class="links" id="contact">
+    {% if cv %}<a class="btn btn-primary" href="{{ cv }}" target="_blank" rel="noopener">CV (PDF)</a>{% endif %}
+    {% for l in site.links %}<a class="btn" href="{{ l.url }}"{% if not l.url.startswith('mailto:') %} target="_blank" rel="noopener"{% endif %}>{{ l.name }}</a>{% endfor %}
+  </p>
+  {% endif %}
+</section>
+
+<section id="projects" class="projects">
+  <h2 class="section-title">Research projects</h2>
+  <div class="cards">
+  {% for p in projects %}
+    <a class="card" href="projects/{{ p.slug }}/index.html">
+      <img class="card-thumb" src="projects/{{ p.slug }}/files/{{ thumbs[p.slug] }}" alt="{{ p.headline.caption or p.title }}" loading="lazy">
+      <div class="card-body">
+        <p class="meta"><span class="badge">{{ p.label }}</span>{% if p.date %}<span>{{ p.date }}</span>{% endif %}</p>
+        <h3>{{ p.title }}</h3>
+        <p class="one-liner">{{ p.one_liner }}</p>
+        {% if p.tools %}<p class="tools">{{ p.tools | join(" · ") }}</p>{% endif %}
+        <span class="card-more">Read summary &rarr;</span>
+      </div>
+    </a>
+  {% endfor %}
+  </div>
+</section>
+{% endblock %}
