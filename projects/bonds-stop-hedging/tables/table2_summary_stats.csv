@@ -1,0 +1,17 @@
+Variable,N,Mean,Median,Std. dev.,Min,Max
+"Stock return (monthly, %)",778,0.93,1.22,4.31,-21.54,16.78
+"Bond return (monthly, %)",777,0.49,0.33,2.25,-7.89,12.35
+"Stock-bond corr., 36m rolling",742,0.10,0.14,0.37,-0.75,0.68
+"Stock-bond corr., daily within month",778,0.05,0.10,0.42,-0.91,0.90
+"Stock-bond corr., daily within quarter",259,0.05,0.10,0.37,-0.76,0.77
+CPI inflation (% y/y),778,3.82,3.07,2.78,-1.96,14.59
+Core CPI inflation (% y/y),778,3.77,2.93,2.48,0.60,13.60
+"Headline inflation volatility (36m, pp)",778,2.88,2.57,1.20,1.18,6.17
+"Core inflation volatility (36m, pp)",778,1.84,1.34,1.09,0.59,5.62
+"Vol. of expected-inflation changes (36m, pp)",502,0.12,0.12,0.03,0.07,0.21
+"Expected inflation, Michigan (%)",586,3.62,3.10,1.61,0.40,10.40
+"Expected inflation, Cleveland Fed 10y (%)",538,2.79,2.48,1.06,1.16,6.20
+"Real 10y rate, ex ante (%)",538,2.48,2.13,1.91,-0.80,8.84
+VIX/VXO (monthly avg.),490,19.82,18.04,7.53,10.13,62.67
+Realized S&P vol (% ann.),778,14.01,11.90,8.63,3.05,93.42
+Recession (0/1),778,0.11,0.00,0.31,0.00,1.00

@@ -97,3 +97,11 @@ def test_summary_markdown_rendered(tmp_path):
     (root / "projects/demo/summary.md").write_text("Some **bold** text.")
     p = load_projects(root)[0]
     assert "<strong>bold</strong>" in p.summary_html
+
+
+def test_repo_prefix_resolves_in_project_folder(tmp_path):
+    root = copy_fixture(tmp_path)
+    (root / "projects/demo/model.xlsx").write_bytes(b"x")
+    edit_project(root, "demo", downloads=[{"file": "repo:model.xlsx", "label": "Model"}])
+    p = load_projects(root)[0]
+    assert p.downloads[0].path == (root / "projects/demo/model.xlsx").resolve()

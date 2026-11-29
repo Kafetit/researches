@@ -1,0 +1,9 @@
+# Replace each TODO(owner) value. Anything still starting with TODO(owner) is hidden on the site.
+name: An Bui
+headline: "Economics & finance research: macro-finance, equity research, econometrics"
+bio: "TODO(owner): two or three sentences about you, e.g. your degree, interests and the roles you're looking for."
+links:
+  - {name: Email, url: "TODO(owner): mailto:you@example.com"}
+  - {name: LinkedIn, url: "TODO(owner): https://www.linkedin.com/in/..."}
+  - {name: GitHub, url: "TODO(owner): https://github.com/..."}
+cv: "TODO(owner): assets/cv.pdf"

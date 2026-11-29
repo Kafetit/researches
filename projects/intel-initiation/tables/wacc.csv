@@ -1,0 +1,8 @@
+Input,Value,Basis
+Risk-free rate,4.31%,"10-year Treasury close, April 24, 2026"
+Beta,"1.90 raw, 1.60 adjusted",Factor regressions; Blume adjustment (0.67 × raw + 0.33)
+Equity risk premium,5.0%,Standard assumption
+Cost of equity,12.3%,4.31% + 1.60 × 5%
+Cost of debt (after tax),4.9%,"~5.8% pre-tax, 15% tax"
+Debt weight,11%,$51.5B debt vs $415B equity
+WACC,11.5%,

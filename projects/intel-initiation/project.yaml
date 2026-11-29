@@ -1,0 +1,62 @@
+title: "Intel (INTC) Initiation of Coverage: The Fair Price for America's Future"
+label: Equity research
+date: 2026-04
+order: 2
+tools: [Financial modelling (Excel), DCF, Sum-of-the-parts, Comparables, Python, Factor regression, Event study]
+source: "~/Desktop/researches/Intel_Equity_Research_Project"
+one_liner: >-
+  Sell-side style initiation on Intel: Underperform with a US$55 12-month target against a
+  US$82.55 share price, built on a segment-level model and probability-weighted scenarios.
+at_a_glance:
+  question: >-
+    After the 2026 rally and the US government's stake, is Intel's share price justified by what
+    the business can realistically earn?
+  approach: >-
+    A segment-level driver model (CCG, DCAI, Foundry, All Other) with bear, base and bull cases to
+    FY2030; valuation by sum-of-the-parts (primary), DCF, reverse DCF and trading comparables;
+    multi-factor regressions, rolling betas and an event study over 13 events; probability-weighted
+    scenarios (25/50/25), a risk matrix and a catalyst calendar.
+  findings:
+    - >-
+      Rating Underperform, 12-month target US$55: about 33% downside from US$82.55, anchored on the
+      probability-weighted sum-of-the-parts.
+    - >-
+      The downside is asymmetric: the bear case ($22) is −73% while the bull case ($89) is only +8%.
+    - >-
+      "A floor under the company, not under the stock": the business is improving and strategically
+      vital, but today's price already discounts the bull case.
+headline_figure:
+  file: 06_Charts/chart_v1_football_field.png
+  caption: Valuation football field. Every method's base case sits between $16 and $55, well below the $82.55 share price.
+paper: 01_Report/INTC_Initiation_The_Fair_Price_for_Americas_Future_2026-04-24.pdf
+downloads:
+  - {file: "repo:downloads/Intel_Financial_Model_2026-04-24.xlsx", label: "Financial model (Excel)"}
+figures:
+  - {file: 06_Charts/exh_revenue_mix.png, caption: Revenue mix by segment.}
+  - {file: 06_Charts/exh_segment_profit.png, caption: Operating profit by segment.}
+  - {file: 06_Charts/exh_margin_gap.png, caption: Margin gap versus peers.}
+  - {file: 06_Charts/exh_eps_scenarios.png, caption: Adjusted EPS under the bear, base and bull scenarios.}
+  - {file: 06_Charts/exh_fcf.png, caption: Free cash flow outlook.}
+  - {file: 06_Charts/chart_q1_indexed_performance.png, caption: Share price performance versus the market and semiconductors (indexed).}
+  - {file: 06_Charts/chart_q2_rolling_beta_vol.png, caption: Rolling beta and volatility.}
+  - {file: 06_Charts/chart_q3_event_study.png, caption: Event study around CHIPS Act awards, the US equity stake, partner investments and earnings.}
+  - {file: 06_Charts/chart_q4_volatility.png, caption: Volatility versus peers.}
+tables:
+  - file: tables/scenarios.csv
+    title: Scenario summary
+    notes: "Probability-weighted value: 0.25 × $22 + 0.50 × $55 + 0.25 × $89 ≈ $55, matching the price target. Price as of April 24, 2026."
+  - file: tables/sotp.csv
+    title: Sum-of-the-parts valuation
+  - file: tables/wacc.csv
+    title: Discount rate (WACC)
+code:
+  - {file: code/model/hist.py, description: "Builds the Historicals sheet from Intel's earnings releases"}
+  - {file: code/model/proj.py, description: "Bear, base and bull projections to FY2030"}
+  - {file: code/model/val.py, description: "WACC, DCF, reverse DCF and comparables"}
+  - {file: code/model/val2.py, description: "Sum-of-the-parts, football field and valuation sheet"}
+  - {file: code/charts/quant.py, description: "Factor regressions, rolling beta, event study and volatility charts"}
+  - {file: code/charts/charts2.py, description: "Report exhibits: revenue mix, segment profit, FCF, EPS scenarios, margin gap"}
+  - "code/charts/*.py"
+data_sources:
+  - {name: "Intel earnings releases and SEC filings", url: "https://www.intc.com/news-events/press-releases"}
+disclaimer: "Educational exercise. Not investment advice."

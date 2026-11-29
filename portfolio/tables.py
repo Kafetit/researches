@@ -7,9 +7,10 @@ from html import escape
 
 from .config import Table
 
-# Optional sign, digits (with thousands commas), optional decimals, optional %, optional stars,
+# Optional sign and $, digits (with thousands commas), optional decimals, optional %/x/B/M,
+# optional stars,
 # optionally wrapped in parentheses (standard errors).
-_NUM = re.compile(r"^\(?[+\-−]?\d[\d,]*(\.\d+)?%?\)?\**$|^\(?[+\-−]?\.\d+%?\)?\**$")
+_NUM = re.compile(r"^\(?[+\-−]?\$?(\d[\d,]*(\.\d+)?|\.\d+)[%xBM]?\)?\**$")
 _PLAIN_FLOAT = re.compile(r"^-?\d+\.\d+$")
 
 

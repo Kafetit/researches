@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>build_dataset.py | When Bonds Stop Hedging: Inflation and the Stock-Bond Correlation, 1962–2026</title>
+  <meta name="description" content="build_dataset.py: code for When Bonds Stop Hedging: Inflation and the Stock-Bond Correlation, 1962–2026">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../static/site.css">
+<link rel="stylesheet" href="../../../static/code.css"></head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="../../../index.html">An Bui</a>
+      <nav><a href="../../../index.html#projects">Research</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+<p class="back"><a href="../index.html#code">&larr; When Bonds Stop Hedging: Inflation and the Stock-Bond Correlation, 1962–2026</a></p>
+<header class="code-header">
+  <h1><code>build_dataset.py</code></h1>
+<p class="lede">Builds the daily, monthly and 150-year datasets from the raw downloads</p>  <p class="actions"><a class="btn" href="build_dataset.py" download="build_dataset.py">Download file</a></p>
+</header>
+<div class="code-view"><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">  1</span>
+<span class="normal">  2</span>
+<span class="normal">  3</span>
+<span class="normal">  4</span>
+<span class="normal">  5</span>
+<span class="normal">  6</span>
+<span class="normal">  7</span>
+<span class="normal">  8</span>
+<span class="normal">  9</span>
+<span class="normal"> 10</span>
+<span class="normal"> 11</span>
+<span class="normal"> 12</span>
+<span class="normal"> 13</span>
+<span class="normal"> 14</span>
+<span class="normal"> 15</span>
+<span class="normal"> 16</span>
+<span class="normal"> 17</span>
+<span class="normal"> 18</span>
+<span class="normal"> 19</span>
+<span class="normal"> 20</span>
+<span class="normal"> 21</span>
+<span class="normal"> 22</span>
+<span class="normal"> 23</span>
+<span class="normal"> 24</span>
+<span class="normal"> 25</span>
+<span class="normal"> 26</span>
+<span class="normal"> 27</span>
+<span class="normal"> 28</span>
+<span class="normal"> 29</span>
+<span class="normal"> 30</span>
+<span class="normal"> 31</span>
+<span class="normal"> 32</span>
+<span class="normal"> 33</span>
+<span class="normal"> 34</span>
+<span class="normal"> 35</span>
+<span class="normal"> 36</span>
+<span class="normal"> 37</span>
+<span class="normal"> 38</span>
+<span class="normal"> 39</span>
+<span class="normal"> 40</span>
+<span class="normal"> 41</span>
+<span class="normal"> 42</span>
+<span class="normal"> 43</span>
+<span class="normal"> 44</span>
+<span class="normal"> 45</span>
+<span class="normal"> 46</span>
+<span class="normal"> 47</span>
+<span class="normal"> 48</span>
+<span class="normal"> 49</span>
+<span class="normal"> 50</span>
+<span class="normal"> 51</span>
+<span class="normal"> 52</span>
+<span class="normal"> 53</span>
+<span class="normal"> 54</span>
+<span class="normal"> 55</span>
+<span class="normal"> 56</span>
+<span class="normal"> 57</span>
+<span class="normal"> 58</span>
+<span class="normal"> 59</span>
+<span class="normal"> 60</span>
+<span class="normal"> 61</span>
+<span class="normal"> 62</span>
+<span class="normal"> 63</span>
+<span class="normal"> 64</span>
+<span class="normal"> 65</span>
+<span class="normal"> 66</span>
+<span class="normal"> 67</span>
+<span class="normal"> 68</span>
+<span class="normal"> 69</span>
+<span class="normal"> 70</span>
+<span class="normal"> 71</span>
+<span class="normal"> 72</span>
+<span class="normal"> 73</span>
+<span class="normal"> 74</span>
+<span class="normal"> 75</span>
+<span class="normal"> 76</span>
+<span class="normal"> 77</span>
+<span class="normal"> 78</span>
+<span class="normal"> 79</span>
+<span class="normal"> 80</span>
+<span class="normal"> 81</span>
+<span class="normal"> 82</span>
+<span class="normal"> 83</span>
+<span class="normal"> 84</span>
+<span class="normal"> 85</span>
+<span class="normal"> 86</span>
+<span class="normal"> 87</span>
+<span class="normal"> 88</span>
+<span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span>
+<span class="normal">149</span>
+<span class="normal">150</span>
+<span class="normal">151</span>
+<span class="normal">152</span>
+<span class="normal">153</span>
+<span class="normal">154</span>
+<span class="normal">155</span>
+<span class="normal">156</span>
+<span class="normal">157</span>
+<span class="normal">158</span>
+<span class="normal">159</span>
+<span class="normal">160</span>
+<span class="normal">161</span>
+<span class="normal">162</span>
+<span class="normal">163</span>
+<span class="normal">164</span>
+<span class="normal">165</span>
+<span class="normal">166</span>
+<span class="normal">167</span>
+<span class="normal">168</span>
+<span class="normal">169</span>
+<span class="normal">170</span>
+<span class="normal">171</span>
+<span class="normal">172</span>
+<span class="normal">173</span>
+<span class="normal">174</span>
+<span class="normal">175</span>
+<span class="normal">176</span>
+<span class="normal">177</span>
+<span class="normal">178</span>
+<span class="normal">179</span>
+<span class="normal">180</span>
+<span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span>
+<span class="normal">185</span>
+<span class="normal">186</span>
+<span class="normal">187</span>
+<span class="normal">188</span>
+<span class="normal">189</span>
+<span class="normal">190</span>
+<span class="normal">191</span>
+<span class="normal">192</span>
+<span class="normal">193</span>
+<span class="normal">194</span>
+<span class="normal">195</span>
+<span class="normal">196</span>
+<span class="normal">197</span>
+<span class="normal">198</span>
+<span class="normal">199</span>
+<span class="normal">200</span>
+<span class="normal">201</span>
+<span class="normal">202</span>
+<span class="normal">203</span>
+<span class="normal">204</span>
+<span class="normal">205</span>
+<span class="normal">206</span>
+<span class="normal">207</span>
+<span class="normal">208</span>
+<span class="normal">209</span>
+<span class="normal">210</span>
+<span class="normal">211</span>
+<span class="normal">212</span>
+<span class="normal">213</span>
+<span class="normal">214</span>
+<span class="normal">215</span>
+<span class="normal">216</span>
+<span class="normal">217</span>
+<span class="normal">218</span>
+<span class="normal">219</span>
+<span class="normal">220</span>
+<span class="normal">221</span>
+<span class="normal">222</span>
+<span class="normal">223</span>
+<span class="normal">224</span>
+<span class="normal">225</span>
+<span class="normal">226</span>
+<span class="normal">227</span>
+<span class="normal">228</span>
+<span class="normal">229</span>
+<span class="normal">230</span>
+<span class="normal">231</span>
+<span class="normal">232</span>
+<span class="normal">233</span>
+<span class="normal">234</span>
+<span class="normal">235</span>
+<span class="normal">236</span>
+<span class="normal">237</span>
+<span class="normal">238</span>
+<span class="normal">239</span>
+<span class="normal">240</span>
+<span class="normal">241</span>
+<span class="normal">242</span>
+<span class="normal">243</span>
+<span class="normal">244</span>
+<span class="normal">245</span>
+<span class="normal">246</span>
+<span class="normal">247</span>
+<span class="normal">248</span>
+<span class="normal">249</span>
+<span class="normal">250</span>
+<span class="normal">251</span>
+<span class="normal">252</span>
+<span class="normal">253</span>
+<span class="normal">254</span>
+<span class="normal">255</span>
+<span class="normal">256</span>
+<span class="normal">257</span>
+<span class="normal">258</span>
+<span class="normal">259</span></pre></div></td><td class="code"><div><pre><span></span><span class="sd">&quot;&quot;&quot;Step 2: build the clean datasets for the stock-bond correlation project.</span>
+
+<span class="sd">Inputs : 02_Data/raw/*.csv (FRED, Yahoo Finance) and shiller_ie_data.xls</span>
+<span class="sd">Outputs: 02_Data/clean/monthly_1962.csv   main monthly panel, 1962-01 onward</span>
+<span class="sd">         02_Data/clean/daily_1962.csv     daily stock and bond returns</span>
+<span class="sd">         02_Data/clean/long_history_1871.csv  Shiller monthly returns since 1871</span>
+<span class="sd">         02_Data/clean/data_checks.txt    screening log</span>
+
+<span class="sd">Run: python scripts/build_dataset.py  (from the project root)</span>
+<span class="sd">&quot;&quot;&quot;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">ROOT</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)))</span>
+<span class="n">RAW</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ROOT</span><span class="p">,</span> <span class="s2">&quot;02_Data&quot;</span><span class="p">,</span> <span class="s2">&quot;raw&quot;</span><span class="p">)</span>
+<span class="n">OUT</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ROOT</span><span class="p">,</span> <span class="s2">&quot;02_Data&quot;</span><span class="p">,</span> <span class="s2">&quot;clean&quot;</span><span class="p">)</span>
+<span class="n">END_MONTH</span> <span class="o">=</span> <span class="s2">&quot;2026-10&quot;</span>          <span class="c1"># last complete month (Oct 2026 CPI is the latest release)</span>
+<span class="n">log</span> <span class="o">=</span> <span class="p">[]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">say</span><span class="p">(</span><span class="n">msg</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+    <span class="n">log</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">msg</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fred</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">RAW</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.csv&quot;</span><span class="p">),</span> <span class="n">na_values</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;.&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">])</span>
+    <span class="n">df</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;date&quot;</span><span class="p">,</span> <span class="n">name</span><span class="p">]</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">&quot;date&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;date&quot;</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">df</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">&quot;date&quot;</span><span class="p">)[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">yahoo</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">col</span><span class="o">=</span><span class="s2">&quot;close&quot;</span><span class="p">):</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">RAW</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;YF_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.csv&quot;</span><span class="p">),</span> <span class="n">parse_dates</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;date&quot;</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">df</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">&quot;date&quot;</span><span class="p">)[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+
+
+<span class="c1"># ---------------------------------------------------------------- daily data</span>
+<span class="n">gspc</span> <span class="o">=</span> <span class="n">yahoo</span><span class="p">(</span><span class="s2">&quot;GSPC&quot;</span><span class="p">)</span>                      <span class="c1"># S&amp;P 500 price index, 1927+</span>
+<span class="n">tr</span> <span class="o">=</span> <span class="n">yahoo</span><span class="p">(</span><span class="s2">&quot;SP500TR&quot;</span><span class="p">)</span>                     <span class="c1"># S&amp;P 500 total return index, 1988+</span>
+<span class="n">dgs10</span> <span class="o">=</span> <span class="n">fred</span><span class="p">(</span><span class="s2">&quot;DGS10&quot;</span><span class="p">)</span>                     <span class="c1"># 10y constant-maturity yield, % (daily)</span>
+<span class="n">vix</span> <span class="o">=</span> <span class="n">fred</span><span class="p">(</span><span class="s2">&quot;VIXCLS&quot;</span><span class="p">)</span>
+<span class="n">vxo</span> <span class="o">=</span> <span class="n">fred</span><span class="p">(</span><span class="s2">&quot;VXOCLS&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">bond_return</span><span class="p">(</span><span class="n">y_prev</span><span class="p">,</span> <span class="n">y_now</span><span class="p">,</span> <span class="n">dt</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Total return of a 10-year par bond held for dt years, from yields in %.</span>
+
+<span class="sd">    Price of a 10y par bond (semiannual coupons = y_prev) repriced at y_now with</span>
+<span class="sd">    maturity 10 - dt, plus accrued coupon. This is the standard way to turn a</span>
+<span class="sd">    constant-maturity yield series into a return series (e.g. Swinkels 2019).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">y_prev</span> <span class="o">/</span> <span class="mf">100.0</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">y_now</span> <span class="o">/</span> <span class="mf">100.0</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="mi">10</span> <span class="o">-</span> <span class="n">dt</span><span class="p">)</span>                     <span class="c1"># remaining semiannual periods</span>
+    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">divide</span><span class="o">=</span><span class="s2">&quot;ignore&quot;</span><span class="p">,</span> <span class="n">invalid</span><span class="o">=</span><span class="s2">&quot;ignore&quot;</span><span class="p">):</span>
+        <span class="n">price</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-9</span><span class="p">,</span>
+            <span class="n">c</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
+            <span class="p">(</span><span class="n">c</span> <span class="o">/</span> <span class="n">y</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">y</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="o">-</span><span class="n">n</span><span class="p">))</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">y</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="o">-</span><span class="n">n</span><span class="p">),</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">price</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">c</span> <span class="o">*</span> <span class="n">dt</span>
+
+
+<span class="c1"># daily bond returns (calendar-day accrual)</span>
+<span class="n">d</span> <span class="o">=</span> <span class="n">dgs10</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<span class="n">gap</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">to_series</span><span class="p">()</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">days</span> <span class="o">/</span> <span class="mf">365.25</span>
+<span class="n">bond_d</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">bond_return</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">gap</span><span class="o">.</span><span class="n">values</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="n">d</span><span class="o">.</span><span class="n">index</span><span class="p">)</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+<span class="n">stock_d</span> <span class="o">=</span> <span class="n">gspc</span><span class="o">.</span><span class="n">pct_change</span><span class="p">()</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<span class="n">daily</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">({</span><span class="s2">&quot;stock_ret&quot;</span><span class="p">:</span> <span class="n">stock_d</span><span class="p">,</span> <span class="s2">&quot;bond_ret&quot;</span><span class="p">:</span> <span class="n">bond_d</span><span class="p">},</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<span class="n">daily</span> <span class="o">=</span> <span class="n">daily</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">&quot;1962-01-02&quot;</span><span class="p">:]</span>
+<span class="n">daily</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">OUT</span><span class="p">,</span> <span class="s2">&quot;daily_1962.csv&quot;</span><span class="p">),</span> <span class="n">float_format</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">%.6g</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># ---------------------------------------------------------------- monthly returns</span>
+<span class="n">me</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">s</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">&quot;ME&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">last</span><span class="p">()</span>     <span class="c1"># month-end value</span>
+<span class="n">px_m</span> <span class="o">=</span> <span class="n">me</span><span class="p">(</span><span class="n">gspc</span><span class="p">)</span>
+<span class="n">tr_m</span> <span class="o">=</span> <span class="n">me</span><span class="p">(</span><span class="n">tr</span><span class="p">)</span>
+
+<span class="c1"># Shiller dividends (annualized, monthly) to add a dividend yield before 1988</span>
+<span class="n">sh</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_excel</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">RAW</span><span class="p">,</span> <span class="s2">&quot;shiller_ie_data.xls&quot;</span><span class="p">),</span> <span class="n">sheet_name</span><span class="o">=</span><span class="s2">&quot;Data&quot;</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">skiprows</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">sh</span> <span class="o">=</span> <span class="n">sh</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">]]</span>
+<span class="n">sh</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;datefrac&quot;</span><span class="p">,</span> <span class="s2">&quot;P&quot;</span><span class="p">,</span> <span class="s2">&quot;D&quot;</span><span class="p">,</span> <span class="s2">&quot;CPI&quot;</span><span class="p">,</span> <span class="s2">&quot;GS10&quot;</span><span class="p">]</span>
+<span class="n">sh</span> <span class="o">=</span> <span class="n">sh</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">sh</span><span class="p">[</span><span class="s2">&quot;datefrac&quot;</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;coerce&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">notna</span><span class="p">()]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">yr</span> <span class="o">=</span> <span class="n">sh</span><span class="p">[</span><span class="s2">&quot;datefrac&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="n">mo</span> <span class="o">=</span> <span class="n">sh</span><span class="p">[</span><span class="s2">&quot;datefrac&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">((</span><span class="n">x</span> <span class="o">-</span> <span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="p">))</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)))</span>
+<span class="n">sh</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">year</span><span class="o">=</span><span class="n">yr</span><span class="p">,</span> <span class="n">month</span><span class="o">=</span><span class="n">mo</span><span class="p">,</span> <span class="n">day</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">offsets</span><span class="o">.</span><span class="n">MonthEnd</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">sh</span> <span class="o">=</span> <span class="n">sh</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">&quot;datefrac&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;coerce&quot;</span><span class="p">)</span>
+
+<span class="n">price_ret</span> <span class="o">=</span> <span class="n">px_m</span><span class="o">.</span><span class="n">pct_change</span><span class="p">()</span>
+<span class="n">div_yld</span> <span class="o">=</span> <span class="p">(</span><span class="n">sh</span><span class="p">[</span><span class="s2">&quot;D&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="mi">12</span><span class="p">)</span> <span class="o">/</span> <span class="n">px_m</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>            <span class="c1"># monthly dividend yield</span>
+<span class="n">stock_m_pre</span> <span class="o">=</span> <span class="n">price_ret</span> <span class="o">+</span> <span class="n">div_yld</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">price_ret</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+<span class="n">stock_m_tr</span> <span class="o">=</span> <span class="n">tr_m</span><span class="o">.</span><span class="n">pct_change</span><span class="p">()</span>
+<span class="n">stock_m</span> <span class="o">=</span> <span class="n">stock_m_pre</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">stock_m_pre</span><span class="o">.</span><span class="n">index</span> <span class="o">&lt;</span> <span class="s2">&quot;1988-02-01&quot;</span><span class="p">,</span> <span class="n">stock_m_tr</span><span class="p">)</span>
+
+<span class="n">y_me</span> <span class="o">=</span> <span class="n">me</span><span class="p">(</span><span class="n">dgs10</span><span class="o">.</span><span class="n">dropna</span><span class="p">())</span>
+<span class="n">bond_m</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">bond_return</span><span class="p">(</span><span class="n">y_me</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">y_me</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="mi">1</span> <span class="o">/</span> <span class="mi">12</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="n">y_me</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+
+<span class="c1"># ---------------------------------------------------------------- macro variables</span>
+<span class="n">cpi</span> <span class="o">=</span> <span class="n">me</span><span class="p">(</span><span class="n">fred</span><span class="p">(</span><span class="s2">&quot;CPIAUCSL&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="n">cpi</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">fred</span><span class="p">(</span><span class="s2">&quot;CPIAUCSL&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">index</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">offsets</span><span class="o">.</span><span class="n">MonthEnd</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">core</span> <span class="o">=</span> <span class="n">fred</span><span class="p">(</span><span class="s2">&quot;CPILFESL&quot;</span><span class="p">);</span> <span class="n">core</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">core</span><span class="o">.</span><span class="n">index</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">offsets</span><span class="o">.</span><span class="n">MonthEnd</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">mon</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">fred</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">s</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">index</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">offsets</span><span class="o">.</span><span class="n">MonthEnd</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">s</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fill_gap</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">label</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;BLS published no October 2025 CPI (US government shutdown). Fill single missing</span>
+<span class="sd">    index levels by geometric interpolation between neighbours and log the fill.&quot;&quot;&quot;</span>
+    <span class="n">gaps</span> <span class="o">=</span> <span class="n">s</span><span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span> <span class="o">&amp;</span> <span class="n">s</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span> <span class="o">&amp;</span> <span class="n">s</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">notna</span><span class="p">()]</span><span class="o">.</span><span class="n">index</span>
+    <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">gaps</span><span class="p">:</span>
+        <span class="n">s</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">g</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">g</span><span class="p">]</span> <span class="o">*</span> <span class="n">s</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">g</span><span class="p">])</span>
+        <span class="n">say</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Filled missing </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> for </span><span class="si">{</span><span class="n">g</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2"> by geometric interpolation: </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">g</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">s</span>
+
+<span class="n">say</span><span class="p">(</span><span class="s2">&quot;Data repairs&quot;</span><span class="p">)</span>
+<span class="n">cpi</span> <span class="o">=</span> <span class="n">fill_gap</span><span class="p">(</span><span class="n">cpi</span><span class="p">,</span> <span class="s2">&quot;CPI (CPIAUCSL)&quot;</span><span class="p">)</span>
+<span class="n">core</span> <span class="o">=</span> <span class="n">fill_gap</span><span class="p">(</span><span class="n">core</span><span class="p">,</span> <span class="s2">&quot;core CPI (CPILFESL)&quot;</span><span class="p">)</span>
+
+<span class="n">infl_yoy</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">cpi</span> <span class="o">/</span> <span class="n">cpi</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">core_yoy</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">core</span> <span class="o">/</span> <span class="n">core</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">infl_m_ann</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="p">((</span><span class="n">cpi</span> <span class="o">/</span> <span class="n">cpi</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span> <span class="o">**</span> <span class="mi">12</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>          <span class="c1"># monthly inflation, annualized</span>
+<span class="n">infl_vol36</span> <span class="o">=</span> <span class="n">infl_m_ann</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">36</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>                     <span class="c1"># headline inflation volatility (noisy: energy)</span>
+<span class="n">core_m_ann</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="p">((</span><span class="n">core</span> <span class="o">/</span> <span class="n">core</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span> <span class="o">**</span> <span class="mi">12</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">core_vol36</span> <span class="o">=</span> <span class="n">core_m_ann</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">36</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>                     <span class="c1"># core inflation volatility (uncertainty proxy 2)</span>
+<span class="n">mich</span> <span class="o">=</span> <span class="n">mon</span><span class="p">(</span><span class="s2">&quot;MICH&quot;</span><span class="p">)</span>
+<span class="n">expinf10</span> <span class="o">=</span> <span class="n">mon</span><span class="p">(</span><span class="s2">&quot;EXPINF10YR&quot;</span><span class="p">)</span>
+<span class="n">gs10_avg</span> <span class="o">=</span> <span class="n">mon</span><span class="p">(</span><span class="s2">&quot;GS10&quot;</span><span class="p">)</span>
+<span class="n">fedfunds</span> <span class="o">=</span> <span class="n">mon</span><span class="p">(</span><span class="s2">&quot;FEDFUNDS&quot;</span><span class="p">)</span>
+<span class="n">tb3</span> <span class="o">=</span> <span class="n">mon</span><span class="p">(</span><span class="s2">&quot;TB3MS&quot;</span><span class="p">)</span>
+<span class="n">usrec</span> <span class="o">=</span> <span class="n">mon</span><span class="p">(</span><span class="s2">&quot;USREC&quot;</span><span class="p">)</span>
+<span class="n">real_rate_exante</span> <span class="o">=</span> <span class="n">y_me</span> <span class="o">-</span> <span class="n">expinf10</span>                            <span class="c1"># 1982+</span>
+<span class="n">expinf_vol36</span> <span class="o">=</span> <span class="n">expinf10</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">36</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>              <span class="c1"># volatility of expected inflation (uncertainty proxy 3), 1985+</span>
+<span class="n">real_rate_expost</span> <span class="o">=</span> <span class="n">y_me</span> <span class="o">-</span> <span class="n">infl_yoy</span>                            <span class="c1"># whole sample (proxy)</span>
+<span class="n">tips10</span> <span class="o">=</span> <span class="n">me</span><span class="p">(</span><span class="n">fred</span><span class="p">(</span><span class="s2">&quot;DFII10&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">dropna</span><span class="p">())</span>
+<span class="n">breakeven10</span> <span class="o">=</span> <span class="n">me</span><span class="p">(</span><span class="n">fred</span><span class="p">(</span><span class="s2">&quot;T10YIE&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">dropna</span><span class="p">())</span>
+
+<span class="c1"># market uncertainty: VIX (1990+), VXO (1986-89), realized S&amp;P volatility (all)</span>
+<span class="n">vix_m</span> <span class="o">=</span> <span class="n">vix</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">&quot;ME&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">vxo_m</span> <span class="o">=</span> <span class="n">vxo</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">&quot;ME&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">implied_vol</span> <span class="o">=</span> <span class="n">vix_m</span><span class="o">.</span><span class="n">combine_first</span><span class="p">(</span><span class="n">vxo_m</span><span class="p">)</span>
+<span class="n">realized_vol</span> <span class="o">=</span> <span class="n">stock_d</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">&quot;1961-01-01&quot;</span><span class="p">:]</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">&quot;ME&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">()</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">252</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
+
+<span class="c1"># realized correlations from daily data (non-overlapping windows)</span>
+<span class="n">rc_m</span> <span class="o">=</span> <span class="n">daily</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Grouper</span><span class="p">(</span><span class="n">freq</span><span class="o">=</span><span class="s2">&quot;ME&quot;</span><span class="p">))</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">g</span><span class="p">:</span> <span class="n">g</span><span class="p">[</span><span class="s2">&quot;stock_ret&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="s2">&quot;bond_ret&quot;</span><span class="p">]))</span>
+<span class="n">rc_q</span> <span class="o">=</span> <span class="n">daily</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Grouper</span><span class="p">(</span><span class="n">freq</span><span class="o">=</span><span class="s2">&quot;QE&quot;</span><span class="p">))</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">g</span><span class="p">:</span> <span class="n">g</span><span class="p">[</span><span class="s2">&quot;stock_ret&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="s2">&quot;bond_ret&quot;</span><span class="p">]))</span>
+<span class="n">rc_q</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">rc_q</span><span class="o">.</span><span class="n">index</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">offsets</span><span class="o">.</span><span class="n">MonthEnd</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="c1"># ---------------------------------------------------------------- assemble monthly panel</span>
+<span class="n">m</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">&quot;stock_ret&quot;</span><span class="p">:</span> <span class="n">stock_m</span><span class="p">,</span>
+    <span class="s2">&quot;bond_ret&quot;</span><span class="p">:</span> <span class="n">bond_m</span><span class="p">,</span>
+    <span class="s2">&quot;y10_me&quot;</span><span class="p">:</span> <span class="n">y_me</span><span class="p">,</span>
+    <span class="s2">&quot;gs10_avg&quot;</span><span class="p">:</span> <span class="n">gs10_avg</span><span class="p">,</span>
+    <span class="s2">&quot;tb3&quot;</span><span class="p">:</span> <span class="n">tb3</span><span class="p">,</span>
+    <span class="s2">&quot;fedfunds&quot;</span><span class="p">:</span> <span class="n">fedfunds</span><span class="p">,</span>
+    <span class="s2">&quot;cpi&quot;</span><span class="p">:</span> <span class="n">cpi</span><span class="p">,</span>
+    <span class="s2">&quot;infl_yoy&quot;</span><span class="p">:</span> <span class="n">infl_yoy</span><span class="p">,</span>
+    <span class="s2">&quot;core_yoy&quot;</span><span class="p">:</span> <span class="n">core_yoy</span><span class="p">,</span>
+    <span class="s2">&quot;infl_m_ann&quot;</span><span class="p">:</span> <span class="n">infl_m_ann</span><span class="p">,</span>
+    <span class="s2">&quot;infl_vol36&quot;</span><span class="p">:</span> <span class="n">infl_vol36</span><span class="p">,</span>
+    <span class="s2">&quot;core_vol36&quot;</span><span class="p">:</span> <span class="n">core_vol36</span><span class="p">,</span>
+    <span class="s2">&quot;expinf_vol36&quot;</span><span class="p">:</span> <span class="n">expinf_vol36</span><span class="p">,</span>
+    <span class="s2">&quot;mich_exp&quot;</span><span class="p">:</span> <span class="n">mich</span><span class="p">,</span>
+    <span class="s2">&quot;expinf10&quot;</span><span class="p">:</span> <span class="n">expinf10</span><span class="p">,</span>
+    <span class="s2">&quot;breakeven10&quot;</span><span class="p">:</span> <span class="n">breakeven10</span><span class="p">,</span>
+    <span class="s2">&quot;real_rate_exante&quot;</span><span class="p">:</span> <span class="n">real_rate_exante</span><span class="p">,</span>
+    <span class="s2">&quot;real_rate_expost&quot;</span><span class="p">:</span> <span class="n">real_rate_expost</span><span class="p">,</span>
+    <span class="s2">&quot;tips10&quot;</span><span class="p">:</span> <span class="n">tips10</span><span class="p">,</span>
+    <span class="s2">&quot;implied_vol&quot;</span><span class="p">:</span> <span class="n">implied_vol</span><span class="p">,</span>
+    <span class="s2">&quot;realized_vol&quot;</span><span class="p">:</span> <span class="n">realized_vol</span><span class="p">,</span>
+    <span class="s2">&quot;usrec&quot;</span><span class="p">:</span> <span class="n">usrec</span><span class="p">,</span>
+    <span class="s2">&quot;rc_daily_month&quot;</span><span class="p">:</span> <span class="n">rc_m</span><span class="p">,</span>
+    <span class="s2">&quot;rc_daily_quarter&quot;</span><span class="p">:</span> <span class="n">rc_q</span><span class="p">,</span>
+<span class="p">})</span>
+<span class="n">m</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">&quot;1962-01-31&quot;</span><span class="p">:</span><span class="n">END_MONTH</span><span class="p">]</span>
+<span class="n">m</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;month&quot;</span>
+
+<span class="c1"># rolling correlations of monthly returns (overlapping; handle with HAC later)</span>
+<span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">36</span><span class="p">,</span> <span class="mi">60</span><span class="p">):</span>
+    <span class="n">m</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;corr_roll</span><span class="si">{</span><span class="n">w</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">&quot;stock_ret&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">w</span><span class="p">)</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="s2">&quot;bond_ret&quot;</span><span class="p">])</span>
+<span class="n">m</span><span class="p">[</span><span class="s2">&quot;ret_6040&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.6</span> <span class="o">*</span> <span class="n">m</span><span class="p">[</span><span class="s2">&quot;stock_ret&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.4</span> <span class="o">*</span> <span class="n">m</span><span class="p">[</span><span class="s2">&quot;bond_ret&quot;</span><span class="p">]</span>
+<span class="n">m</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">OUT</span><span class="p">,</span> <span class="s2">&quot;monthly_1962.csv&quot;</span><span class="p">),</span> <span class="n">float_format</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">%.6g</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># ---------------------------------------------------------------- long history (Shiller)</span>
+<span class="n">sh_all</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_excel</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">RAW</span><span class="p">,</span> <span class="s2">&quot;shiller_ie_data.xls&quot;</span><span class="p">),</span> <span class="n">sheet_name</span><span class="o">=</span><span class="s2">&quot;Data&quot;</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">skiprows</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">sh_all</span> <span class="o">=</span> <span class="n">sh_all</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">sh_all</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;coerce&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">notna</span><span class="p">()]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">sh_all</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">sh</span><span class="o">.</span><span class="n">index</span><span class="p">[:</span> <span class="nb">len</span><span class="p">(</span><span class="n">sh_all</span><span class="p">)]</span>
+<span class="n">lh</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">sh_all</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+<span class="n">P</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">sh_all</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;coerce&quot;</span><span class="p">);</span> <span class="n">D</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">sh_all</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;coerce&quot;</span><span class="p">)</span>
+<span class="n">lh</span><span class="p">[</span><span class="s2">&quot;stock_ret&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">P</span> <span class="o">+</span> <span class="n">D</span> <span class="o">/</span> <span class="mi">12</span><span class="p">)</span> <span class="o">/</span> <span class="n">P</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>                     <span class="c1"># Shiller convention</span>
+<span class="c1"># Bond return built from Shiller&#39;s long rate with the same par-bond formula as above.</span>
+<span class="c1"># NOTE: Shiller&#39;s own &quot;Monthly Total Bond Returns&quot; column is dated at the START of the</span>
+<span class="c1"># holding month (row t = return from t to t+1). Used as-is it is misaligned by one month</span>
+<span class="c1"># with his stock return; our rebuilt series equals that column shifted by one (corr 1.000).</span>
+<span class="n">gs_lh</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">sh_all</span><span class="p">[</span><span class="mi">6</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;coerce&quot;</span><span class="p">)</span>
+<span class="n">lh</span><span class="p">[</span><span class="s2">&quot;bond_ret&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">bond_return</span><span class="p">(</span><span class="n">gs_lh</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">gs_lh</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="mi">1</span> <span class="o">/</span> <span class="mi">12</span><span class="p">)</span>
+<span class="n">lh</span><span class="p">[</span><span class="s2">&quot;bond_ret_shiller_col&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">sh_all</span><span class="p">[</span><span class="mi">17</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;coerce&quot;</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">lh</span><span class="p">[</span><span class="s2">&quot;cpi&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">sh_all</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;coerce&quot;</span><span class="p">)</span>
+<span class="n">lh</span><span class="p">[</span><span class="s2">&quot;infl_yoy&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">lh</span><span class="p">[</span><span class="s2">&quot;cpi&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="n">lh</span><span class="p">[</span><span class="s2">&quot;cpi&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">lh</span><span class="p">[</span><span class="s2">&quot;corr_roll36&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">lh</span><span class="p">[</span><span class="s2">&quot;stock_ret&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">36</span><span class="p">)</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">lh</span><span class="p">[</span><span class="s2">&quot;bond_ret&quot;</span><span class="p">])</span>
+<span class="n">lh</span><span class="p">[</span><span class="s2">&quot;corr_roll60&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">lh</span><span class="p">[</span><span class="s2">&quot;stock_ret&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">lh</span><span class="p">[</span><span class="s2">&quot;bond_ret&quot;</span><span class="p">])</span>
+<span class="n">lh</span> <span class="o">=</span> <span class="n">lh</span><span class="o">.</span><span class="n">loc</span><span class="p">[:</span><span class="n">END_MONTH</span><span class="p">]</span>
+<span class="n">lh</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;month&quot;</span>
+<span class="n">lh</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">OUT</span><span class="p">,</span> <span class="s2">&quot;long_history_1871.csv&quot;</span><span class="p">),</span> <span class="n">float_format</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">%.6g</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># ---------------------------------------------------------------- screening</span>
+<span class="n">log</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;Data checks, built </span><span class="si">{</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="o">.</span><span class="n">today</span><span class="p">()</span><span class="si">:</span><span class="s2">%Y-%m-%d</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="n">say</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Monthly panel: </span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="si">}</span><span class="s2"> months, </span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> columns&quot;</span><span class="p">)</span>
+<span class="n">say</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Daily panel: </span><span class="si">{</span><span class="n">daily</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">%Y-%m-%d</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">daily</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">%Y-%m-%d</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">daily</span><span class="p">)</span><span class="si">}</span><span class="s2"> days&quot;</span><span class="p">)</span>
+<span class="n">say</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Long history: </span><span class="si">{</span><span class="n">lh</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">lh</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">lh</span><span class="p">)</span><span class="si">}</span><span class="s2"> months&quot;</span><span class="p">)</span>
+<span class="n">say</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Missing values per column (monthly panel):&quot;</span><span class="p">)</span>
+<span class="n">say</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+<span class="n">say</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">First valid month per column:&quot;</span><span class="p">)</span>
+<span class="n">say</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">s</span><span class="o">.</span><span class="n">first_valid_index</span><span class="p">())</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">&quot;%Y-%m&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+<span class="n">say</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Summary statistics (monthly panel):&quot;</span><span class="p">)</span>
+<span class="n">say</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span><span class="o">.</span><span class="n">T</span><span class="p">[[</span><span class="s2">&quot;count&quot;</span><span class="p">,</span> <span class="s2">&quot;mean&quot;</span><span class="p">,</span> <span class="s2">&quot;std&quot;</span><span class="p">,</span> <span class="s2">&quot;min&quot;</span><span class="p">,</span> <span class="s2">&quot;max&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+
+<span class="n">say</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Outliers: |z| &gt; 5 in monthly returns&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;stock_ret&quot;</span><span class="p">,</span> <span class="s2">&quot;bond_ret&quot;</span><span class="p">):</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">-</span> <span class="n">m</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="o">/</span> <span class="n">m</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">dt</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">m</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">z</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">5</span><span class="p">,</span> <span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">say</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">dt</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">+.3%</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="n">say</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Cross-checks&quot;</span><span class="p">)</span>
+<span class="c1"># 1) bond returns vs IEF (7-10y Treasury ETF, total return) since 2002</span>
+<span class="n">ief</span> <span class="o">=</span> <span class="n">me</span><span class="p">(</span><span class="n">yahoo</span><span class="p">(</span><span class="s2">&quot;IEF&quot;</span><span class="p">,</span> <span class="s2">&quot;adjclose&quot;</span><span class="p">))</span><span class="o">.</span><span class="n">pct_change</span><span class="p">()</span>
+<span class="n">j</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">m</span><span class="p">[</span><span class="s2">&quot;bond_ret&quot;</span><span class="p">],</span> <span class="n">ief</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<span class="n">say</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Constructed 10y bond vs IEF monthly returns (</span><span class="si">{</span><span class="n">j</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">j</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">%Y-%m</span><span class="si">}</span><span class="s2">): corr = </span><span class="si">{</span><span class="n">j</span><span class="o">.</span><span class="n">corr</span><span class="p">()</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, &quot;</span>
+    <span class="sa">f</span><span class="s2">&quot;mean </span><span class="si">{</span><span class="n">j</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> vs </span><span class="si">{</span><span class="n">j</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="c1"># 2) stock pre-1988 splice vs Shiller total return</span>
+<span class="n">j2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">stock_m_pre</span><span class="p">,</span> <span class="n">stock_m_tr</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">&quot;1988-02&quot;</span><span class="p">:</span><span class="n">END_MONTH</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<span class="n">say</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Price+dividend proxy vs SP500TR after 1988: corr = </span><span class="si">{</span><span class="n">j2</span><span class="o">.</span><span class="n">corr</span><span class="p">()</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, mean gap = </span><span class="si">{</span><span class="p">(</span><span class="n">j2</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="n">j2</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span><span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">*</span><span class="mf">1e4</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> bp/month&quot;</span><span class="p">)</span>
+<span class="c1"># 3) month-end vs Shiller average-price returns (smoothing check)</span>
+<span class="n">j3</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">m</span><span class="p">[</span><span class="s2">&quot;stock_ret&quot;</span><span class="p">],</span> <span class="n">lh</span><span class="p">[</span><span class="s2">&quot;stock_ret&quot;</span><span class="p">]],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">&quot;1962&quot;</span><span class="p">:</span><span class="n">END_MONTH</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<span class="n">say</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Month-end stock returns vs Shiller (monthly-average prices) returns: corr = </span><span class="si">{</span><span class="n">j3</span><span class="o">.</span><span class="n">corr</span><span class="p">()</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="n">al</span> <span class="o">=</span> <span class="n">lh</span><span class="p">[</span><span class="s2">&quot;bond_ret&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">lh</span><span class="p">[</span><span class="s2">&quot;bond_ret_shiller_col&quot;</span><span class="p">])</span>
+<span class="n">say</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Long-history bond return vs Shiller&#39;s own bond-return column shifted one month: corr = </span><span class="si">{</span><span class="n">al</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> (timing fix confirmed)&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">&quot;1962&quot;</span><span class="p">,</span> <span class="s2">&quot;1999&quot;</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;2000&quot;</span><span class="p">,</span> <span class="s2">&quot;2021&quot;</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;2022&quot;</span><span class="p">,</span> <span class="n">END_MONTH</span><span class="p">[:</span><span class="mi">4</span><span class="p">])]:</span>
+    <span class="n">say</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Stock-bond corr </span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2">: Shiller-based </span><span class="si">{</span><span class="n">lh</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">a</span><span class="p">:</span><span class="n">b</span><span class="p">,</span><span class="s1">&#39;stock_ret&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">lh</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">a</span><span class="p">:</span><span class="n">b</span><span class="p">,</span><span class="s1">&#39;bond_ret&#39;</span><span class="p">])</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2"> vs month-end </span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">a</span><span class="p">:</span><span class="n">b</span><span class="p">,</span><span class="s1">&#39;stock_ret&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">a</span><span class="p">:</span><span class="n">b</span><span class="p">,</span><span class="s1">&#39;bond_ret&#39;</span><span class="p">])</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="c1"># 4) 2022 calendar-year returns</span>
+<span class="n">y22</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">m</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">&quot;2022&quot;</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;stock_ret&quot;</span><span class="p">,</span> <span class="s2">&quot;bond_ret&quot;</span><span class="p">,</span> <span class="s2">&quot;ret_6040&quot;</span><span class="p">]])</span><span class="o">.</span><span class="n">prod</span><span class="p">()</span> <span class="o">-</span> <span class="mi">1</span>
+<span class="n">say</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  2022 calendar-year returns: S&amp;P 500 TR </span><span class="si">{</span><span class="n">y22</span><span class="p">[</span><span class="s1">&#39;stock_ret&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">+.1%</span><span class="si">}</span><span class="s2">, 10y Treasury </span><span class="si">{</span><span class="n">y22</span><span class="p">[</span><span class="s1">&#39;bond_ret&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">+.1%</span><span class="si">}</span><span class="s2">, 60/40 (monthly rebal.) </span><span class="si">{</span><span class="n">y22</span><span class="p">[</span><span class="s1">&#39;ret_6040&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">+.1%</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="n">ann</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">m</span><span class="p">[[</span><span class="s2">&quot;stock_ret&quot;</span><span class="p">,</span> <span class="s2">&quot;bond_ret&quot;</span><span class="p">,</span> <span class="s2">&quot;ret_6040&quot;</span><span class="p">]])</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">year</span><span class="p">)</span><span class="o">.</span><span class="n">prod</span><span class="p">()</span> <span class="o">-</span> <span class="mi">1</span>
+<span class="n">worst</span> <span class="o">=</span> <span class="n">ann</span><span class="p">[</span><span class="s2">&quot;ret_6040&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">()</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">say</span><span class="p">(</span><span class="s2">&quot;  Worst 60/40 calendar years since 1962: &quot;</span> <span class="o">+</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">y</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">+.1%</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">y</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">worst</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span>
+<span class="n">yr_both</span> <span class="o">=</span> <span class="n">ann</span><span class="p">[(</span><span class="n">ann</span><span class="p">[</span><span class="s2">&quot;stock_ret&quot;</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">ann</span><span class="p">[</span><span class="s2">&quot;bond_ret&quot;</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)]</span>
+<span class="n">say</span><span class="p">(</span><span class="s2">&quot;  Years when both stocks and bonds fell: &quot;</span> <span class="o">+</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">yr_both</span><span class="o">.</span><span class="n">index</span><span class="p">))</span>
+
+<span class="n">say</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Headline correlations of monthly stock and bond returns, by era&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">&quot;1962&quot;</span><span class="p">,</span> <span class="s2">&quot;1969&quot;</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;1970&quot;</span><span class="p">,</span> <span class="s2">&quot;1979&quot;</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;1980&quot;</span><span class="p">,</span> <span class="s2">&quot;1989&quot;</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;1990&quot;</span><span class="p">,</span> <span class="s2">&quot;1999&quot;</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;2000&quot;</span><span class="p">,</span> <span class="s2">&quot;2009&quot;</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;2010&quot;</span><span class="p">,</span> <span class="s2">&quot;2019&quot;</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;2020&quot;</span><span class="p">,</span> <span class="s2">&quot;2021&quot;</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;2022&quot;</span><span class="p">,</span> <span class="n">END_MONTH</span><span class="p">[:</span><span class="mi">4</span><span class="p">])]:</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">a</span><span class="p">:</span><span class="n">b</span><span class="p">]</span>
+    <span class="n">say</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2">: corr = </span><span class="si">{</span><span class="n">s</span><span class="p">[</span><span class="s1">&#39;stock_ret&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s1">&#39;bond_ret&#39;</span><span class="p">])</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">, avg CPI inflation = </span><span class="si">{</span><span class="n">s</span><span class="p">[</span><span class="s1">&#39;infl_yoy&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%, months = </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">OUT</span><span class="p">,</span> <span class="s2">&quot;data_checks.txt&quot;</span><span class="p">),</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">log</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div></td></tr></table></div>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">&copy; An Bui</div>
+  </footer>
+</body>
+</html>

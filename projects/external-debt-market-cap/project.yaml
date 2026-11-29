@@ -1,0 +1,44 @@
+title: "The Effect of External Debt on Stock Market Capitalization in Emerging Economies"
+label: Course paper (EC 204)
+date: 2026-04
+order: 3
+tools: [Stata, Panel data, Fixed effects, Clustered standard errors]
+source: "~/Desktop/EC 204/research paper (final)"
+one_liner: >-
+  In 41 emerging economies, the apparent negative link between external debt and stock market size
+  disappears once country and year fixed effects are added.
+at_a_glance:
+  question: >-
+    What is the effect of external debt (% of GNI) on stock market capitalization (% of GDP) in
+    emerging and developing economies, 2001–2024?
+  approach: >-
+    A panel of 589 country-year observations for 41 economies from the World Bank's World
+    Development Indicators. Seven specifications build up from simple OLS to two-way fixed effects,
+    an interaction with income and a log-linear model, with standard errors clustered by country.
+  findings:
+    - >-
+      Simple OLS shows a moderate negative relationship between external debt and market
+      capitalization.
+    - >-
+      With country and year fixed effects the coefficient shrinks toward zero and is statistically
+      insignificant: the pattern is driven by differences between countries, not changes within them.
+    - Trade openness and GDP per capita are the most robust correlates of stock market depth.
+headline_figure:
+  file: figure1_scatter.png
+  caption: External debt vs. market capitalization, 589 country-year observations, 2001–2024, with linear fit.
+paper: research_paper An Bui.pdf
+tables:
+  - file: tables/table3_regressions.csv
+    title: "Table 3. Regression results"
+    notes: >-
+      Dependent variable: market capitalization (% of GDP); column 7 uses ln(market cap.). Standard
+      errors clustered by country (41 clusters) in parentheses. *** p<0.01, ** p<0.05, * p<0.1.
+      R² is the within R² for the fixed-effects columns (4–7). Constants not shown.
+  - file: tables/table2_summary_stats.csv
+    title: "Table 2. Summary statistics"
+    notes: "589 country-year observations, 41 emerging and developing economies, 2001–2024."
+code:
+  - {file: code/research_do-file.do, description: "Cleans the World Bank extract, builds the panel, and runs every table and figure"}
+data_sources:
+  - {name: "World Bank World Development Indicators", url: "https://databank.worldbank.org/source/world-development-indicators"}
+data_note: "Data not redistributed. The do-file rebuilds the panel from a World Development Indicators extract."

@@ -141,7 +141,11 @@ class _Resolver:
         return path.resolve()
 
     def src(self, given) -> Path:
-        return self._check(self.source / str(given), str(given))
+        """Resolve against the source folder, or the project folder with a 'repo:' prefix."""
+        given = str(given)
+        if given.startswith("repo:"):
+            return self.repo(given[len("repo:"):])
+        return self._check(self.source / given, given)
 
     def repo(self, given) -> Path:
         return self._check(self.project_dir / str(given), str(given))

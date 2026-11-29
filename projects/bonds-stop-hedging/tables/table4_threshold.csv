@@ -1,0 +1,6 @@
+Specification,N,Threshold,95% CI,Jump in corr.,sup-F,Bootstrap p,Avg corr below,Avg corr above,Placebo p
+"Full sample, core CPI",259,2.45%,"[2.41, 2.48]",+0.472,145.1,<0.001,-0.26 (n=101),+0.25 (n=158),0.025
+"1962–1999 only, core CPI",152,2.38%,"[2.38, 2.51]",+0.360,64.8,<0.001,-0.02 (n=28),+0.32 (n=124),
+"Full sample, headline CPI",259,2.30%,"[2.01, 2.51]",+0.323,52.6,<0.001,-0.23 (n=80),+0.17 (n=179),
+"Full sample, core CPI, no controls",259,2.48%,"[2.45, 2.51]",+0.510,210.8,<0.001,-0.26 (n=104),+0.25 (n=155),
+"1982–2026, expected inflation",179,2.86%,"[2.83, 2.90]",+0.592,198.1,<0.001,-0.25 (n=106),+0.37 (n=73),

@@ -1,0 +1,5 @@
+Model,Average correlation,RMSE
+"Actual average, 2022Q1–2026Q3",+0.11,
+Threshold model trained to 2021,+0.25,0.29
+Linear model trained to 2021,−0.17,0.42
+'2000–2021 regime continues',−0.32,0.51

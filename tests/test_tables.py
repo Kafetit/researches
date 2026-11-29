@@ -55,3 +55,9 @@ def test_notes_omitted_when_empty(tmp_path):
 def test_empty_cells_stay_empty(tmp_path):
     html = make(tmp_path, "a,b,c\n,(0.035),\n")
     assert "<td></td>" in html
+
+
+def test_currency_and_multiples_right_aligned(tmp_path):
+    html = make(tmp_path, "a,b,c,d,e\nx,$22,−$31B,14x,\"1,234\"\n")
+    for v in ["$22", "−$31B", "14x", "1,234"]:
+        assert f'<td class="num">{v}</td>' in html

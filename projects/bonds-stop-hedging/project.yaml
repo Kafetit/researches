@@ -1,0 +1,90 @@
+title: "When Bonds Stop Hedging: Inflation and the Stock-Bond Correlation, 1962–2026"
+label: Working paper
+date: 2026-11
+order: 1
+tools: [Python, pandas, statsmodels, arch, Threshold regression, DCC-GARCH, Markov switching]
+source: "~/Desktop/researches/stock bonds research"
+one_liner: >-
+  Bonds stop hedging stocks when US core inflation is above about 2.5%. Below that level the
+  average stock-bond correlation is −0.26; above it, +0.25.
+at_a_glance:
+  question: >-
+    Does the inflation environment decide whether US stocks and bonds move together or in
+    opposite directions, and at what level of inflation does the hedge break down?
+  approach: >-
+    Daily and monthly S&P 500 and 10-year Treasury data, 1962–2026. The stock-bond correlation is
+    measured within each of 259 quarters and explained with inflation level, inflation uncertainty,
+    real rates and market stress. Threshold regressions locate the tipping point, a model trained
+    only on data to 2021 is tested on 2022–2026, and the results are checked with DCC-GARCH, Markov
+    regime switching, placebo tests and a multiple-testing correction.
+  findings:
+    - >-
+      A tipping point at about 2.5% core inflation (2.45%; 95% CI 2.41–2.48%): below it bonds hedge
+      stocks (average correlation −0.26), above it they do not (+0.25).
+    - >-
+      The level of inflation, not its volatility, is what the data favour; one standard deviation
+      of core inflation is associated with a 0.22 higher correlation.
+    - >-
+      A model estimated only on data through 2021 anticipated the 2022 flip better than linear or
+      "status quo" alternatives (RMSE 0.29 vs 0.42 and 0.51).
+    - >-
+      Above the tipping point a 60/40 portfolio is about 2 percentage points more volatile, mainly
+      because bonds stop cushioning stock losses.
+headline_figure:
+  file: 08_Exhibits/figures/fig1_150yr_correlation.png
+  caption: >-
+    150 years of the stock-bond correlation. It was positive in 71% of months before 2000; the
+    2000–2021 negative period is the exception.
+paper: 09_Paper/Bui_2026_When_Bonds_Stop_Hedging.pdf
+figures:
+  - {file: 08_Exhibits/figures/fig2_corr_by_core_inflation.png, caption: "Figure 2. Correlation by core inflation level and volatility: the hedge fades just above 2.5% and reverses above 3%."}
+  - {file: 08_Exhibits/figures/fig3_threshold.png, caption: "Figure 3. Threshold scatter and likelihood-ratio profile: the break and how sharply it is identified."}
+  - {file: 08_Exhibits/figures/fig4_out_of_sample_2022.png, caption: "Figure 4. Out-of-sample test, 2022–2026: the threshold model trained to 2021 came closest."}
+  - {file: 08_Exhibits/figures/fig5_dcc_markov.png, caption: "Figure 5. DCC-GARCH correlation with Markov regimes shaded."}
+  - {file: 08_Exhibits/figures/fig6_6040_by_regime.png, caption: "Figure 6. 60/40 portfolio risk by inflation regime: risk, cushion and decomposition."}
+  - {file: 08_Exhibits/figures/fig7_robustness.png, caption: "Figure 7. Rolling coefficient and placebo distributions."}
+  - {file: 08_Exhibits/figures/figA1_horizon.png, caption: "Figure A1. Horizon effect since 2022 (suggestive)."}
+tables:
+  - file: tables/table3_main_regressions.csv
+    title: "Table 3. What explains the stock-bond correlation? Horse race of inflation level, inflation uncertainty and controls"
+    notes: >-
+      Dependent variable: correlation of daily stock and bond returns within each quarter.
+      Coefficients show the change in correlation for a one-standard-deviation rise in each variable
+      (recession: 0 to 1). Newey-West standard errors (4 lags) in parentheses. *** p<0.01, ** p<0.05,
+      * p<0.10. The placebo-adjusted p is the share of 1,000 simulated, equally persistent but
+      unrelated series with a larger |t|.
+  - file: tables/table4_threshold.csv
+    title: "Table 4. Is there an inflation tipping point? Threshold regressions (Hansen, 2000)"
+    notes: >-
+      Model: correlation = a + b·controls + δ·1(threshold variable > γ). Bootstrap p from 999 draws
+      of the sup-F test under no threshold; 95% CI from the likelihood-ratio statistic. Placebo p:
+      share of 1,000 equally persistent fake threshold variables with a larger sup-F.
+  - file: tables/table6_6040_by_regime.csv
+    title: "Table 6. A 60/40 portfolio by inflation regime"
+    notes: >-
+      Monthly returns February 1962 to October 2026 (777 months). Regime = core CPI inflation of the
+      previous month, so it is known in advance. Above minus below volatility: +2.02 pp, 12-month
+      block bootstrap 95% CI [+0.38, +3.83].
+  - file: tables/tableB3_out_of_sample.csv
+    title: "Table B3. Out-of-sample test, 2022–2026"
+    notes: Models estimated on 1962Q1–2021Q4 only.
+  - file: tables/table2_summary_stats.csv
+    title: "Table 2. Summary statistics"
+    notes: >-
+      Monthly observations except the quarterly correlation (259 quarters). Sources: Yahoo Finance,
+      FRED, Federal Reserve Bank of Cleveland, University of Michigan; author's calculations.
+code:
+  - {file: code/build_dataset.py, description: "Builds the daily, monthly and 150-year datasets from the raw downloads"}
+  - {file: code/exploratory.py, description: "Summary statistics, stationarity tests and correlations by inflation regime"}
+  - {file: code/core_tests.py, description: "Main regressions, threshold test and the 2022 out-of-sample test"}
+  - {file: code/advanced_models.py, description: "GARCH selection, DCC-GARCH correlations and Markov regimes"}
+  - {file: code/portfolio.py, description: "60/40 portfolio risk by inflation regime"}
+  - {file: code/robustness.py, description: "Robustness checks, placebo tests and multiple-testing correction"}
+  - {file: code/make_final_figures.py, description: "Builds the paper's final figures"}
+  - "code/*.py"
+data_sources:
+  - {name: "FRED (Federal Reserve Bank of St. Louis)", url: "https://fred.stlouisfed.org"}
+  - {name: "Robert Shiller's long-run market data", url: "http://www.econ.yale.edu/~shiller/data.htm"}
+  - {name: "Yahoo Finance", url: "https://finance.yahoo.com"}
+data_note: >-
+  Data not redistributed. The datasets can be rebuilt from the sources below with build_dataset.py.
