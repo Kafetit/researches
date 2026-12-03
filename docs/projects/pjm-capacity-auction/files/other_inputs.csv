@@ -1,0 +1,17 @@
+parameter,value,unit,source_ids,note
+pjm_annual_load_2025,810665,GWh,S10,Derived: 2025 capacity charges ($10490 million) divided by capacity cost per MWh ($12.94)
+capacity_cost_per_mwh_2025,12.94,USD/MWh,S10,
+capacity_cost_per_mwh_h1_2026,19.61,USD/MWh,S9,
+total_wholesale_cost_per_mwh_h1_2026,114.50,USD/MWh,S9,
+avg_residential_consumption_2024,865,kWh/month,S15,U.S. average per residential customer
+uncleared_above_cap_2028_29,1276.8,MW UCAP,S1,Offered minus cleared in the capped auction
+cleared_no_cap_2028_29,138394.6,MW UCAP,S1,PJM simulation without cap or floor
+rbp_target_mw,6831.3,MW UCAP,S1,Shortfall in the 2028/29 BRA; the RBP target is reduced by qualifying bilateral contracts (S12)
+rbp_max_weighted_avg_price,555,USD/MW-day,S12;S13,Maximum willingness to pay (MW-weighted average)
+rbp_max_term_years,15,years,S12,
+ct_net_cone_2028_29,289,USD/MW-day UCAP,S8,PJM estimate used in the 2025 periodic review filing
+ct_net_cone_low,173,USD/MW-day UCAP,S8,Brattle sensitivity: Net CONE overestimated by 40%
+ct_net_cone_high,405,USD/MW-day UCAP,S8,Brattle sensitivity: Net CONE underestimated by 40%
+pjm_installed_capacity_approx,177000,MW ICAP,S14,As stated in the Constellation-Calpine merger application
+constellation_calpine_pjm_capacity,25500,MW ICAP,S14,Combined PJM capacity before divestiture
+constellation_divestiture,3546,MW ICAP,S14,Four plants sold as a merger condition

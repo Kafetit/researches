@@ -169,3 +169,21 @@ def test_custom_domain_file_survives_rebuild(repo, tmp_path):
     (out / "CNAME").write_text("research.example.com\n")
     build_site(repo, out)
     assert (out / "CNAME").read_text() == "research.example.com\n"
+
+
+def test_many_downloads_collapse_to_one_header_button(repo, tmp_path):
+    edit_project(repo, "demo", downloads=[{"file": "paper.pdf", "label": f"File {i}"} for i in range(3)])
+    out = tmp_path / "docs"
+    build_site(repo, out)
+    html = (out / "projects/demo/index.html").read_text()
+    header = html.split('<section id="glance"')[0]
+    assert 'href="#downloads">Downloads (3)</a>' in header
+    assert "File 0" not in header
+    assert 'id="downloads"' in html and "File 2" in html
+
+
+def test_few_downloads_stay_in_header(repo, tmp_path):
+    out = tmp_path / "docs"
+    build_site(repo, out)
+    header = (out / "projects/demo/index.html").read_text().split('<section id="glance"')[0]
+    assert "Paper copy" in header

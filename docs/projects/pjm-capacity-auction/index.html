@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pinned at the Cap: Data-Center Load, Price Formation and Market Power in PJM&#39;s Capacity Auction | An Bui</title>
+  <meta name="description" content="Without data-center load growth, PJM&#39;s 2028/29 capacity auction would have cleared near $208 per MW-day instead of the $325 cap, about $6.3 billion a year less in charges.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../static/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="../../index.html">An Bui</a>
+      <nav><a href="../../index.html#projects">Research</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+<p class="back"><a href="../../index.html#projects">&larr; All projects</a></p>
+<article class="project">
+  <header class="project-header">
+    <p class="meta"><span class="badge">Working paper</span><span>2026-10</span><span>Python · Market design · Auction modelling · Counterfactual simulation · Market power analysis</span></p>
+    <h1>Pinned at the Cap: Data-Center Load, Price Formation and Market Power in PJM&#39;s Capacity Auction</h1>
+    <p class="lede">Without data-center load growth, PJM&#39;s 2028/29 capacity auction would have cleared near $208 per MW-day instead of the $325 cap, about $6.3 billion a year less in charges.</p>
+    <p class="actions">
+      <a class="btn btn-primary" href="files/bui_2026_pinned_at_the_cap.pdf" target="_blank" rel="noopener">Read the paper (PDF)</a>
+<a class="btn" href="#code">Code</a><a class="btn" href="#downloads">Downloads (6)</a>
+    </p>
+  </header>
+
+  <section id="glance" class="glance">
+    <h2 class="section-title">At a glance</h2>
+    <div class="glance-grid">
+      <div class="glance-text">
+        <dl>
+          <dt>Question</dt><dd>How did the rapid addition of data-center load change price formation and market power in PJM&#39;s capacity auction, and what does that imply for the design of PJM&#39;s proposed Reliability Backstop Procurement?</dd>
+          <dt>Approach</dt><dd>A stylized, region-wide model of PJM&#39;s Base Residual Auction built from PJM&#39;s published planning parameters and auction results. With the price collar in place it reproduces the three most recent clearing prices exactly, and without the collar it comes within 2.2% of PJM&#39;s own simulations. It is then used for counterfactuals, a market-power analysis and simulations of backstop auction formats.</dd>
+        </dl>
+        <h3>Key findings</h3>
+        <ul class="findings">
+<li>Removing data-center load growth lowers the modelled 2028/29 price from $325 to about $208 per MW-day and annual charges by about $6.3 billion (range $4.1–7.6 billion), in line with the independent market monitor&#39;s estimate.</li><li>The price response is strongly nonlinear: beyond about 9.3 GW, each extra GW of data-center load becomes roughly 0.94 GW of reliability shortfall instead of a higher price.</li><li>The cap also switches off market power: a supplier with 13% of offers could gain up to about $480 million a year by withholding on the sloped part of the demand curve, but nothing at the cap.</li><li>For the backstop auction, who sells and who pays matter more than the payment rule: uniform-price and pay-as-bid both cost about $329 per MW-day with competitive sellers.</li>        </ul>
+      </div>
+      <figure class="headline-figure">
+        <a href="files/fig05_supply_demand_2028.png" class="zoom"><img src="files/fig05_supply_demand_2028.png" alt="The 2028/29 auction with and without data-center load growth: the actual auction clears at the $325 cap and 6,831 MW short; without data-center growth it clears near $208."></a>
+<figcaption>The 2028/29 auction with and without data-center load growth: the actual auction clears at the $325 cap and 6,831 MW short; without data-center growth it clears near $208.</figcaption>      </figure>
+    </div>
+  </section>
+
+  <section id="figures">
+    <h2 class="section-title">Figures</h2>
+    <div class="gallery">
+      <figure>
+        <a href="files/fig01_price_history.png" class="zoom"><img src="files/fig01_price_history.png" alt="Figure 1. PJM capacity prices, 2018/19 to 2028/29 delivery years." loading="lazy"></a>
+<figcaption>Figure 1. PJM capacity prices, 2018/19 to 2028/29 delivery years.</figcaption>      </figure>
+      <figure>
+        <a href="files/fig02_reserve_margin.png" class="zoom"><img src="files/fig02_reserve_margin.png" alt="Figure 2. Procured reserve margin versus the target installed reserve margin." loading="lazy"></a>
+<figcaption>Figure 2. Procured reserve margin versus the target installed reserve margin.</figcaption>      </figure>
+      <figure>
+        <a href="files/fig03_datacenter_load.png" class="zoom"><img src="files/fig03_datacenter_load.png" alt="Figure 3. Data-center load in PJM&#39;s peak load forecast, by auction." loading="lazy"></a>
+<figcaption>Figure 3. Data-center load in PJM&#39;s peak load forecast, by auction.</figcaption>      </figure>
+      <figure>
+        <a href="files/fig04_backtest.png" class="zoom"><img src="files/fig04_backtest.png" alt="Figure 4. Back-test: clearing prices without the collar, PJM simulations versus the model." loading="lazy"></a>
+<figcaption>Figure 4. Back-test: clearing prices without the collar, PJM simulations versus the model.</figcaption>      </figure>
+      <figure>
+        <a href="files/fig06_dc_attribution.png" class="zoom"><img src="files/fig06_dc_attribution.png" alt="Figure 6. Capacity charges attributable to data-center load, compared with the market monitor&#39;s estimates." loading="lazy"></a>
+<figcaption>Figure 6. Capacity charges attributable to data-center load, compared with the market monitor&#39;s estimates.</figcaption>      </figure>
+      <figure>
+        <a href="files/fig07_price_vs_dc_load.png" class="zoom"><img src="files/fig07_price_vs_dc_load.png" alt="Figure 7. How data-center load moves the 2028/29 auction through three regimes." loading="lazy"></a>
+<figcaption>Figure 7. How data-center load moves the 2028/29 auction through three regimes.</figcaption>      </figure>
+      <figure>
+        <a href="files/fig08_market_power.png" class="zoom"><img src="files/fig08_market_power.png" alt="Figure 8. Market power rises, then disappears behind the price cap." loading="lazy"></a>
+<figcaption>Figure 8. Market power rises, then disappears behind the price cap.</figcaption>      </figure>
+      <figure>
+        <a href="files/fig09_backstop_formats.png" class="zoom"><img src="files/fig09_backstop_formats.png" alt="Figure 9. Backstop auction format: cost to consumers under alternative payment rules." loading="lazy"></a>
+<figcaption>Figure 9. Backstop auction format: cost to consumers under alternative payment rules.</figcaption>      </figure>
+      <figure>
+        <a href="files/fig10_bill_impacts.png" class="zoom"><img src="files/fig10_bill_impacts.png" alt="Figure 10. Who pays: residential bill impact under each allocation rule." loading="lazy"></a>
+<figcaption>Figure 10. Who pays: residential bill impact under each allocation rule.</figcaption>      </figure>
+    </div>
+  </section>
+
+  <section id="tables">
+    <h2 class="section-title">Tables</h2>
+<figure class="table"><figcaption>Table 3. Annual auction charges attributable to data-center load (load above embedded levels)</figcaption><div class="table-scroll"><table><thead><tr><th scope="col">Auction</th><th scope="col">Data-center load (MW)</th><th scope="col">Price without it</th><th scope="col">Attributed ($B)</th><th scope="col">Range ($B)</th><th scope="col">Monitor ($B)</th></tr></thead><tbody><tr><th scope="row">2026/27</th><td class="num">7,892</td><td class="num">$205</td><td class="num">6.5</td><td class="short">4.2–7.5</td><td class="short">n/a</td></tr><tr><th scope="row">2027/28</th><td class="num">13,018</td><td class="num">$213</td><td class="num">6.2</td><td class="short">3.6–7.5</td><td class="num">6.5</td></tr><tr><th scope="row">2028/29</th><td class="num">16,436</td><td class="num">$208</td><td class="num">6.3</td><td class="short">4.1–7.6</td><td class="num">6.3</td></tr></tbody></table></div><p class="table-notes">Attribution equals modelled charges with data-center load minus charges without it, holding supply fixed. The range spans offer prices from zero to the highest level consistent with PJM&#x27;s report. Monitor values: Monitoring Analytics; 2027/28 via a secondary source.</p></figure><figure class="table"><figcaption>Table 2. Back-test of the auction model ($/MW-day UCAP)</figcaption><div class="table-scroll"><table><thead><tr><th scope="col">Delivery year</th><th scope="col">Actual price</th><th scope="col">Model price</th><th scope="col">PJM no-collar</th><th scope="col">Model no-collar</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">2026/27</th><td class="num">$329.17</td><td class="num">$329.17</td><td class="num">$388.57</td><td class="num">$396.95</td><td class="num">+2.2%</td></tr><tr><th scope="row">2027/28</th><td class="num">$333.44</td><td class="num">$333.44</td><td class="num">$529.80</td><td class="num">$531.25</td><td class="num">+0.3%</td></tr><tr><th scope="row">2028/29</th><td class="num">$325.00</td><td class="num">$325.00</td><td class="num">$554.72</td><td class="num">$554.72</td><td class="num">0.0%</td></tr></tbody></table></div><p class="table-notes">Error is the model&#x27;s no-collar price relative to PJM&#x27;s no-collar simulation. Sources: PJM; author&#x27;s model.</p></figure>    <details class="more-tables">
+      <summary>More tables (1)</summary>
+<figure class="table"><figcaption>Table 4. Cost of backstop capacity bought for forecast load that does not appear</figcaption><div class="table-scroll"><table><thead><tr><th scope="col">Share of forecast large load that appears</th><th scope="col">Unneeded cost ($M/yr)</th><th scope="col">Over 15 years ($B)</th><th scope="col">Household $/month if shared</th></tr></thead><tbody><tr><th scope="row">100%</th><td class="num">0</td><td class="num">0.0</td><td class="num">$0.00</td></tr><tr><th scope="row">90%</th><td class="num">82</td><td class="num">1.2</td><td class="num">$0.09</td></tr><tr><th scope="row">80%</th><td class="num">164</td><td class="num">2.5</td><td class="num">$0.18</td></tr><tr><th scope="row">70%</th><td class="num">246</td><td class="num">3.7</td><td class="num">$0.26</td></tr><tr><th scope="row">60%</th><td class="num">328</td><td class="num">4.9</td><td class="num">$0.35</td></tr></tbody></table></div><p class="table-notes">Assumes the backstop buys 6,831 MW at the simulated competitive price for the full term. Capacity bought for unbuilt load would reduce shortfalls elsewhere, so these figures are an upper bound on waste. Source: author&#x27;s calculations.</p></figure>    </details>
+  </section>
+
+  <section id="code">
+    <h2 class="section-title">Code</h2>
+    <ul class="code-list">
+      <li><a href="code/model.py.html"><code>model.py</code></a><span>The auction model: demand curve, offer stack and clearing engine</span></li>
+      <li><a href="code/analysis.py.html"><code>analysis.py</code></a><span>Runs every analysis and writes the figures and tables</span></li>
+      <li><a href="code/what_if.py.html"><code>what_if.py</code></a><span>Command-line tool to re-run the 2028/29 auction under your own assumptions</span></li>
+      <li><a href="code/test_model.py.html"><code>test_model.py</code></a><span>Checks that the model reproduces PJM&#39;s actual prices, shortfall and charges</span></li>
+      <li><a href="code/style.py.html"><code>style.py</code></a><span>Chart styling</span></li>
+    </ul>
+  </section>
+
+  <section id="downloads">
+    <h2 class="section-title">Downloads</h2>
+    <ul class="code-list">
+<li><a href="files/bra_history.csv" download>Data: auction history 2018/19–2028/29</a><span>CSV</span></li><li><a href="files/planning_parameters.csv" download>Data: demand-curve inputs</a><span>CSV</span></li><li><a href="files/datacenter_load.csv" download>Data: data-center load by forecast</a><span>CSV</span></li><li><a href="files/supply_mix_2028_29.csv" download>Data: 2028/29 supply mix and assumed offer ranges</a><span>CSV</span></li><li><a href="files/other_inputs.csv" download>Data: other inputs</a><span>CSV</span></li><li><a href="files/sources.csv" download>Sources: citation and URL for every number</a><span>CSV</span></li>    </ul>
+  </section>
+
+  <section id="data">
+    <h2 class="section-title">Data</h2>
+<p>Every input is compiled from public reports and cited in sources.csv. Offer-price ranges in the supply mix are the author&#39;s modelling assumptions.</p>    <ul class="sources"><li><a href="https://www.pjm.com/markets-and-operations/rpm" target="_blank" rel="noopener">PJM Base Residual Auction reports and planning parameters</a></li><li><a href="https://www.monitoringanalytics.com" target="_blank" rel="noopener">Monitoring Analytics (Independent Market Monitor for PJM)</a></li></ul>
+  </section>
+
+
+  <nav class="pager">
+<a href="../bonds-stop-hedging/index.html" class="prev"><span>Previous</span>When Bonds Stop Hedging: Inflation and the Stock-Bond Correlation, 1962–2026</a><a href="../intel-initiation/index.html" class="next"><span>Next</span>Intel (INTC) Initiation of Coverage: The Fair Price for America&#39;s Future</a>  </nav>
+</article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">&copy; An Bui</div>
+  </footer>
+<script src="../../static/lightbox.js" defer></script></body>
+</html>

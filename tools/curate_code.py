@@ -10,6 +10,7 @@ REPO = Path(__file__).resolve().parent.parent
 BONDS = Path("/Users/Kafe/Desktop/researches/stock bonds research")
 INTEL = Path("/Users/Kafe/Desktop/researches/Intel_Equity_Research_Project")
 EC204 = Path("/Users/Kafe/Desktop/EC 204/research paper (final)")
+PJM = Path("/Users/Kafe/Desktop/researches/pjm/pjm-datacenter-capacity-study")
 
 BONDS_SKIP = {"build_paper.py", "build_exhibits_docx.py", "captions.py"}
 INTEL_FILES = {
@@ -70,6 +71,10 @@ def main() -> None:
 
     out = fresh(REPO / "projects/external-debt-market-cap/code")
     shutil.copy2(EC204 / "research_do-file.do", out / "research_do-file.do")
+    out = fresh(REPO / "projects/pjm-capacity-auction/code")
+    for f in ["src/model.py", "src/analysis.py", "src/what_if.py", "src/style.py", "tests/test_model.py"]:
+        (out / Path(f).parent).mkdir(exist_ok=True)
+        (out / f).write_text(reword((PJM / f).read_text(encoding="utf-8")), encoding="utf-8")
     print("Curated code copied.")
 
 

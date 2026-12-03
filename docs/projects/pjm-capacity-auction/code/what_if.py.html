@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>what_if.py | Pinned at the Cap: Data-Center Load, Price Formation and Market Power in PJM&#39;s Capacity Auction</title>
+  <meta name="description" content="what_if.py: code for Pinned at the Cap: Data-Center Load, Price Formation and Market Power in PJM&#39;s Capacity Auction">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../static/site.css">
+<link rel="stylesheet" href="../../../static/code.css"></head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="../../../index.html">An Bui</a>
+      <nav><a href="../../../index.html#projects">Research</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+<p class="back"><a href="../index.html#code">&larr; Pinned at the Cap: Data-Center Load, Price Formation and Market Power in PJM&#39;s Capacity Auction</a></p>
+<header class="code-header">
+  <h1><code>what_if.py</code></h1>
+<p class="lede">Command-line tool to re-run the 2028/29 auction under your own assumptions</p>  <p class="actions"><a class="btn" href="what_if.py" download="what_if.py">Download file</a></p>
+</header>
+<div class="code-view"><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span></pre></div></td><td class="code"><div><pre><span></span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">What-if tool: re-run the 2028/29 auction under your own assumptions.</span>
+
+<span class="sd">Examples (run from the project root):</span>
+<span class="sd">    python src/what_if.py                          # actual 2028/29 auction</span>
+<span class="sd">    python src/what_if.py --dc-gw 0                # no data-center growth above embedded load</span>
+<span class="sd">    python src/what_if.py --dc-gw 25 --no-collar   # 25 GW of data centers, no price cap/floor</span>
+<span class="sd">    python src/what_if.py --new-supply-gw 5        # 5 GW of new supply offered at $0</span>
+<span class="sd">    python src/what_if.py --offer-scale 1.2        # suppliers offer 20% higher than the calibrated stack</span>
+<span class="sd">&quot;&quot;&quot;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span><span class="p">))</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">model</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROOT</span><span class="p">,</span> <span class="n">OfferStack</span><span class="p">,</span> <span class="n">clear</span><span class="p">,</span> <span class="n">load_parameters</span><span class="p">,</span> <span class="n">stack_2028</span><span class="p">,</span> <span class="n">vrr_for_year</span>  <span class="c1"># noqa: E402</span>
+
+<span class="n">ACTUAL_DC_MW</span> <span class="o">=</span> <span class="mi">16436</span>  <span class="c1"># data-center load above embedded levels in the 2028/29 forecast (IMM)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">ap</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="vm">__doc__</span><span class="p">,</span> <span class="n">formatter_class</span><span class="o">=</span><span class="n">argparse</span><span class="o">.</span><span class="n">RawDescriptionHelpFormatter</span><span class="p">)</span>
+    <span class="n">ap</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--dc-gw&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">ACTUAL_DC_MW</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">,</span>
+                    <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Data-center load in the forecast above embedded levels, GW (actual: 16.4)&quot;</span><span class="p">)</span>
+    <span class="n">ap</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--no-collar&quot;</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">&quot;store_true&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Remove the $325 cap and $175 floor&quot;</span><span class="p">)</span>
+    <span class="n">ap</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--new-supply-gw&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Extra supply offered at $0, GW UCAP&quot;</span><span class="p">)</span>
+    <span class="n">ap</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--offer-scale&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                    <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Multiply assumed offer prices (default: calibrated value from outputs/key_results.json)&quot;</span><span class="p">)</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">ap</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+
+    <span class="n">scale</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">offer_scale</span>
+    <span class="k">if</span> <span class="n">scale</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">kr</span> <span class="o">=</span> <span class="n">ROOT</span> <span class="o">/</span> <span class="s2">&quot;outputs&quot;</span> <span class="o">/</span> <span class="s2">&quot;key_results.json&quot;</span>
+        <span class="n">scale</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="n">kr</span><span class="p">))[</span><span class="s2">&quot;calibrated_scale&quot;</span><span class="p">]</span> <span class="k">if</span> <span class="n">kr</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="k">else</span> <span class="mf">1.0</span>
+
+    <span class="n">p</span> <span class="o">=</span> <span class="n">load_parameters</span><span class="p">()</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">&quot;2028/29&quot;</span><span class="p">]</span>
+    <span class="n">rr</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">reliability_requirement_mw</span> <span class="o">+</span> <span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">dc_gw</span> <span class="o">*</span> <span class="mi">1000</span> <span class="o">-</span> <span class="n">ACTUAL_DC_MW</span><span class="p">)</span> <span class="o">*</span> <span class="n">p</span><span class="o">.</span><span class="n">forecast_pool_requirement</span>
+    <span class="n">st</span> <span class="o">=</span> <span class="n">stack_2028</span><span class="p">(</span><span class="n">scale</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">new_supply_gw</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">st</span> <span class="o">=</span> <span class="n">OfferStack</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">price</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">mw</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">new_supply_gw</span> <span class="o">*</span> <span class="mi">1000</span><span class="p">))</span>
+    <span class="n">res</span> <span class="o">=</span> <span class="n">clear</span><span class="p">(</span><span class="n">st</span><span class="p">,</span> <span class="n">vrr_for_year</span><span class="p">(</span><span class="s2">&quot;2028/29&quot;</span><span class="p">,</span> <span class="ow">not</span> <span class="n">a</span><span class="o">.</span><span class="n">no_collar</span><span class="p">)</span><span class="o">.</span><span class="n">with_rr</span><span class="p">(</span><span class="n">rr</span><span class="p">),</span> <span class="n">p</span><span class="o">.</span><span class="n">frr_mw</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Offer-price scale:        </span><span class="si">{</span><span class="n">scale</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Data-center load:         </span><span class="si">{</span><span class="n">a</span><span class="o">.</span><span class="n">dc_gw</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> GW above embedded levels&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Reliability requirement:  </span><span class="si">{</span><span class="n">rr</span><span class="si">:</span><span class="s2">,.0f</span><span class="si">}</span><span class="s2"> MW UCAP&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Collar:                   </span><span class="si">{</span><span class="s1">&#39;off&#39;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">a</span><span class="o">.</span><span class="n">no_collar</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">&#39;on ($175 floor, $325 cap)&#39;</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Clearing price:           $</span><span class="si">{</span><span class="n">res</span><span class="o">.</span><span class="n">price</span><span class="si">:</span><span class="s2">,.2f</span><span class="si">}</span><span class="s2"> /MW-day&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Cleared in auction:       </span><span class="si">{</span><span class="n">res</span><span class="o">.</span><span class="n">rpm_cleared</span><span class="si">:</span><span class="s2">,.0f</span><span class="si">}</span><span class="s2"> MW  (+ </span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">frr_mw</span><span class="si">:</span><span class="s2">,.0f</span><span class="si">}</span><span class="s2"> MW FRR)&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Share of requirement:     </span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">res</span><span class="o">.</span><span class="n">pct_of_rr</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Shortfall:                </span><span class="si">{</span><span class="n">res</span><span class="o">.</span><span class="n">shortfall</span><span class="si">:</span><span class="s2">,.0f</span><span class="si">}</span><span class="s2"> MW&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Annual auction charges:   $</span><span class="si">{</span><span class="n">res</span><span class="o">.</span><span class="n">annual_cost_bn</span><span class="si">:</span><span class="s2">,.2f</span><span class="si">}</span><span class="s2"> billion&quot;</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</pre></div></td></tr></table></div>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">&copy; An Bui</div>
+  </footer>
+</body>
+</html>

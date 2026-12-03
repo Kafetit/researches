@@ -1,0 +1,12 @@
+resource_type,offered_ucap_mw_rpm_plus_frr,cleared_ucap_mw_rpm_plus_frr,assumed_offer_low_usd_mw_day,assumed_offer_high_usd_mw_day,source_ids,assumption_note
+Nuclear,30677.6,30677.6,0,40,S1,Offer band is a modeling assumption (low avoidable costs; price-taking)
+Gas,68349.7,68272.9,0,160,S1,Offer band is a modeling assumption
+Coal,26825.4,26825.4,20,240,S1,Offer band is a modeling assumption (higher going-forward costs)
+Distillate Oil (No.2),2515.2,2515.2,60,260,S1,Offer band is a modeling assumption
+Oil,1140.8,1140.8,60,260,S1,Offer band is a modeling assumption
+Water,6033.9,6033.9,0,40,S1,Offer band is a modeling assumption
+Solar,2115.8,2115.8,0,20,S1,Offer band is a modeling assumption
+Wind,4282.7,3412.6,0,20,S1,Offer band is a modeling assumption
+Battery/Hybrid,478.3,478.3,0,60,S1,Offer band is a modeling assumption
+Other,1005.5,1005.5,0,80,S1,Offer band is a modeling assumption
+Demand Response,7364.7,7364.7,40,240,S1,Offer band is a modeling assumption

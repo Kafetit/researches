@@ -10,7 +10,8 @@
     <p class="actions">
       <a class="btn btn-primary" href="files/{{ paper }}" target="_blank" rel="noopener">Read the paper (PDF)</a>
       {% if code %}<a class="btn" href="#code">Code</a>{% endif %}
-      {% for file, label, kind in downloads %}<a class="btn" href="files/{{ file }}" download>{{ label }}</a>{% endfor %}
+      {% if downloads | length > 2 %}<a class="btn" href="#downloads">Downloads ({{ downloads | length }})</a>
+      {% else %}{% for file, label, kind in downloads %}<a class="btn" href="files/{{ file }}" download>{{ label }}</a>{% endfor %}{% endif %}
     </p>
   </header>
 

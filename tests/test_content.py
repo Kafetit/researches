@@ -22,11 +22,11 @@ def out(tmp_path_factory):
 
 def test_real_build_succeeds(out):
     pages = sorted(p.parent.name for p in (out / "projects").glob("*/index.html"))
-    assert pages == ["bonds-stop-hedging", "external-debt-market-cap", "intel-initiation"]
+    assert pages == ["bonds-stop-hedging", "external-debt-market-cap", "intel-initiation", "pjm-capacity-auction"]
 
 
 def test_no_working_material_published(out):
-    banned = ["planning", "literature", "research_log", "previous_drafts", "02_data", ".dta", "readme"]
+    banned = ["00_planning", "01_literature", "research_log", "previous_drafts", "02_data", ".dta", "readme"]
     for p in out.rglob("*"):
         rel = str(p.relative_to(out)).lower()
         assert not any(b in rel for b in banned), rel
@@ -83,3 +83,30 @@ def test_no_draft_wording_published(out):
     xlsx = next((out / "projects/intel-initiation/files").glob("*.xlsx"))
     with zipfile.ZipFile(xlsx) as z:
         assert not any(b"draft" in z.read(n).lower() for n in z.namelist())
+
+
+def test_pjm_project_published(out):
+    html = (out / "projects/pjm-capacity-auction/index.html").read_text()
+    for s in ["Pinned at the Cap", "Working paper", "$208", "6.3"]:
+        assert s in html, s
+    files = {p.name for p in (out / "projects/pjm-capacity-auction/files").iterdir()}
+    assert "bui_2026_pinned_at_the_cap.pdf" in files
+    assert not any(n.endswith(".docx") or n.endswith(".js") for n in files)
+
+
+def test_pjm_tables_match_paper():
+    t = ROOT / "projects/pjm-capacity-auction/tables"
+    backtest = list(csv.reader(open(t / "table2_backtest.csv")))
+    assert backtest[1] == ["2026/27", "$329.17", "$329.17", "$388.57", "$396.95", "+2.2%"]
+    attrib = list(csv.reader(open(t / "table3_attribution.csv")))
+    assert attrib[3] == ["2028/29", "16,436", "$208", "6.3", "4.1–7.6", "6.3"]
+    assert attrib[2][2] == "$213"  # paper rounds half up
+    risk = list(csv.reader(open(t / "table4_forecast_risk.csv")))
+    assert risk[-1] == ["60%", "328", "4.9", "$0.35"]
+
+
+def test_home_order_newest_research_first(out):
+    html = (out / "index.html").read_text()
+    pos = [html.index(f"projects/{s}/index.html") for s in
+           ["bonds-stop-hedging", "pjm-capacity-auction", "intel-initiation", "external-debt-market-cap"]]
+    assert pos == sorted(pos)

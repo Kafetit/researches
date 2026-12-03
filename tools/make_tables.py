@@ -1,4 +1,4 @@
-"""Build the bonds paper's tables (paper numbering) from the project's result CSVs.
+"""Build the bonds and PJM papers' tables (paper numbering) from the project's result CSVs.
 
 Mirrors the formatting in the paper's own exhibit script. Re-runnable.
 """
@@ -7,7 +7,9 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 BONDS = Path("/Users/Kafe/Desktop/researches/stock bonds research")
+PJM = Path("/Users/Kafe/Desktop/researches/pjm/pjm-datacenter-capacity-study/outputs/tables")
 OUT = REPO / "projects/bonds-stop-hedging/tables"
+PJM_OUT = REPO / "projects/pjm-capacity-auction/tables"
 
 
 def read(rel):
@@ -15,10 +17,45 @@ def read(rel):
         return list(csv.reader(f))
 
 
-def write(name, rows):
-    OUT.mkdir(parents=True, exist_ok=True)
-    with open(OUT / name, "w", newline="", encoding="utf-8") as f:
+def write(name, rows, out=OUT):
+    out.mkdir(parents=True, exist_ok=True)
+    with open(out / name, "w", newline="", encoding="utf-8") as f:
         csv.writer(f).writerows(rows)
+
+
+def pjm_tables():
+    """PJM paper's Tables 2-4, formatted as printed in the paper."""
+    def rows(name):
+        with open(PJM / name, newline="", encoding="utf-8-sig") as f:
+            return list(csv.DictReader(f))
+
+    out = [["Delivery year", "Actual price", "Model price", "PJM no-collar", "Model no-collar", "Error"]]
+    for r in rows("fig04_backtest.csv"):
+        err = float(r["uncapped_error_pct"])
+        out.append([r["delivery_year"]] + [f"${float(r[k]):.2f}" for k in
+                    ("pjm_capped_price", "model_capped_price", "pjm_uncapped_price", "model_uncapped_price")]
+                   + [f"{err:+.1f}%" if err else "0.0%"])
+    write("table2_backtest.csv", out, PJM_OUT)
+
+    out = [["Auction", "Data-center load (MW)", "Price without it", "Attributed ($B)", "Range ($B)", "Monitor ($B)"]]
+    for r in rows("fig06_dc_attribution.csv"):
+        if r["dc_definition"] != "above embedded":
+            continue
+        lo, hi = sorted([float(r["attributed_bn_high_offer_bound"]), float(r["attributed_bn_low_offer_bound"])])
+        imm = r["imm_estimate_bn"]
+        out.append([r["delivery_year"], f"{int(r['dc_mw']):,}", f"${int(float(r['cf_price_calibrated']) + 0.5)}",
+                    f"{float(r['attributed_bn_calibrated']):.1f}", f"{lo:.1f}–{hi:.1f}",
+                    f"{float(imm):.1f}" if imm else "n/a"])
+    write("table3_attribution.csv", out, PJM_OUT)
+
+    out = [["Share of forecast large load that appears", "Unneeded cost ($M/yr)", "Over 15 years ($B)",
+            "Household $/month if shared"]]
+    for r in rows("table_forecast_risk.csv"):
+        out.append([f"{float(r['realized_share_of_forecast']):.0%}", f"{float(r['unneeded_cost_musd_per_year']):.0f}",
+                    f"{float(r['unneeded_cost_bn_over_term']):.1f}",
+                    f"${float(r['residential_usd_month_if_shared']):.2f}"])
+    write("table4_forecast_risk.csv", out, PJM_OUT)
+    print("PJM tables written.")
 
 
 def main():
@@ -82,3 +119,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    pjm_tables()

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>test_model.py | Pinned at the Cap: Data-Center Load, Price Formation and Market Power in PJM&#39;s Capacity Auction</title>
+  <meta name="description" content="test_model.py: code for Pinned at the Cap: Data-Center Load, Price Formation and Market Power in PJM&#39;s Capacity Auction">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../static/site.css">
+<link rel="stylesheet" href="../../../static/code.css"></head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="../../../index.html">An Bui</a>
+      <nav><a href="../../../index.html#projects">Research</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+<p class="back"><a href="../index.html#code">&larr; Pinned at the Cap: Data-Center Load, Price Formation and Market Power in PJM&#39;s Capacity Auction</a></p>
+<header class="code-header">
+  <h1><code>test_model.py</code></h1>
+<p class="lede">Checks that the model reproduces PJM&#39;s actual prices, shortfall and charges</p>  <p class="actions"><a class="btn" href="test_model.py" download="test_model.py">Download file</a></p>
+</header>
+<div class="code-view"><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span></pre></div></td><td class="code"><div><pre><span></span><span class="sd">&quot;&quot;&quot;Sanity checks for the auction model. Run from the project root:  python -m pytest -q&quot;&quot;&quot;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parents</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="s2">&quot;src&quot;</span><span class="p">))</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">model</span><span class="w"> </span><span class="kn">import</span> <span class="n">OfferStack</span><span class="p">,</span> <span class="n">VRRCurve</span><span class="p">,</span> <span class="n">clear</span><span class="p">,</span> <span class="n">load_parameters</span><span class="p">,</span> <span class="n">stack_for_year</span><span class="p">,</span> <span class="n">vrr_for_year</span>  <span class="c1"># noqa: E402</span>
+
+<span class="n">P</span> <span class="o">=</span> <span class="n">load_parameters</span><span class="p">()</span>
+
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s2">&quot;year&quot;</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">index</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_capped_auction_reproduces_actual_price</span><span class="p">(</span><span class="n">year</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;With the collar, every modeled auction cleared at the cap; the model must match.&quot;&quot;&quot;</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">clear</span><span class="p">(</span><span class="n">stack_for_year</span><span class="p">(</span><span class="n">year</span><span class="p">),</span> <span class="n">vrr_for_year</span><span class="p">(</span><span class="n">year</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="n">P</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">year</span><span class="p">]</span><span class="o">.</span><span class="n">frr_mw</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">r</span><span class="o">.</span><span class="n">price</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">year</span><span class="p">]</span><span class="o">.</span><span class="n">actual_price</span><span class="p">,</span> <span class="nb">abs</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_2028_shortfall_and_charges</span><span class="p">():</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">clear</span><span class="p">(</span><span class="n">stack_for_year</span><span class="p">(</span><span class="s2">&quot;2028/29&quot;</span><span class="p">),</span> <span class="n">vrr_for_year</span><span class="p">(</span><span class="s2">&quot;2028/29&quot;</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="n">P</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">&quot;2028/29&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">frr_mw</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">r</span><span class="o">.</span><span class="n">shortfall</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mf">6831.3</span><span class="p">,</span> <span class="nb">abs</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>          <span class="c1"># PJM: 6,831.3 MW</span>
+    <span class="k">assert</span> <span class="n">r</span><span class="o">.</span><span class="n">annual_cost_bn</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mf">16.4</span><span class="p">,</span> <span class="nb">abs</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>    <span class="c1"># PJM: $16.4 billion</span>
+
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s2">&quot;year&quot;</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">index</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_uncapped_price_within_3pct_of_pjm</span><span class="p">(</span><span class="n">year</span><span class="p">):</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">clear</span><span class="p">(</span><span class="n">stack_for_year</span><span class="p">(</span><span class="n">year</span><span class="p">),</span> <span class="n">vrr_for_year</span><span class="p">(</span><span class="n">year</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span> <span class="n">P</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">year</span><span class="p">]</span><span class="o">.</span><span class="n">frr_mw</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">r</span><span class="o">.</span><span class="n">price</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">year</span><span class="p">]</span><span class="o">.</span><span class="n">pjm_uncapped_price</span><span class="p">,</span> <span class="n">rel</span><span class="o">=</span><span class="mf">0.03</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_vrr_curve_shape</span><span class="p">():</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="n">VRRCurve</span><span class="p">(</span><span class="n">rr</span><span class="o">=</span><span class="mf">100.0</span><span class="p">,</span> <span class="n">p1_pct</span><span class="o">=</span><span class="mf">0.99</span><span class="p">,</span> <span class="n">p1_price</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">p2_pct</span><span class="o">=</span><span class="mf">1.015</span><span class="p">,</span> <span class="n">p2_price</span><span class="o">=</span><span class="mi">250</span><span class="p">,</span> <span class="n">p3_pct</span><span class="o">=</span><span class="mf">1.06</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">v</span><span class="o">.</span><span class="n">price</span><span class="p">(</span><span class="mi">90</span><span class="p">)</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>            <span class="c1"># flat left of point 1</span>
+    <span class="k">assert</span> <span class="n">v</span><span class="o">.</span><span class="n">price</span><span class="p">(</span><span class="mf">101.5</span><span class="p">)</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mi">250</span><span class="p">)</span>         <span class="c1"># kink</span>
+    <span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">price</span><span class="p">(</span><span class="mi">107</span><span class="p">))</span>                       <span class="c1"># no demand past the foot</span>
+    <span class="n">capped</span> <span class="o">=</span> <span class="n">VRRCurve</span><span class="p">(</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mf">1.015</span><span class="p">,</span> <span class="mi">250</span><span class="p">,</span> <span class="mf">1.06</span><span class="p">,</span> <span class="n">cap</span><span class="o">=</span><span class="mi">325</span><span class="p">,</span> <span class="n">floor</span><span class="o">=</span><span class="mi">175</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">capped</span><span class="o">.</span><span class="n">price</span><span class="p">(</span><span class="mi">90</span><span class="p">)</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mi">325</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">capped</span><span class="o">.</span><span class="n">price</span><span class="p">(</span><span class="mf">105.9</span><span class="p">)</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mi">175</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_more_demand_never_lowers_price</span><span class="p">():</span>
+    <span class="n">st</span> <span class="o">=</span> <span class="n">stack_for_year</span><span class="p">(</span><span class="s2">&quot;2028/29&quot;</span><span class="p">)</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">vrr_for_year</span><span class="p">(</span><span class="s2">&quot;2028/29&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+    <span class="n">prices</span> <span class="o">=</span> <span class="p">[</span><span class="n">clear</span><span class="p">(</span><span class="n">st</span><span class="p">,</span> <span class="n">base</span><span class="o">.</span><span class="n">with_rr</span><span class="p">(</span><span class="n">rr</span><span class="p">),</span> <span class="n">P</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">&quot;2028/29&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">frr_mw</span><span class="p">)</span><span class="o">.</span><span class="n">price</span>
+              <span class="k">for</span> <span class="n">rr</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">135_000</span><span class="p">,</span> <span class="mi">160_000</span><span class="p">,</span> <span class="mi">11</span><span class="p">)]</span>
+    <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">b</span> <span class="o">&gt;=</span> <span class="n">a</span> <span class="o">-</span> <span class="mf">1e-9</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">prices</span><span class="p">,</span> <span class="n">prices</span><span class="p">[</span><span class="mi">1</span><span class="p">:]))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_offer_sets_price_when_step_crosses_curve</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A horizontal supply step crossing the demand curve sets the price.&quot;&quot;&quot;</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="n">VRRCurve</span><span class="p">(</span><span class="n">rr</span><span class="o">=</span><span class="mf">100.0</span><span class="p">,</span> <span class="n">p1_pct</span><span class="o">=</span><span class="mf">0.99</span><span class="p">,</span> <span class="n">p1_price</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">p2_pct</span><span class="o">=</span><span class="mf">1.015</span><span class="p">,</span> <span class="n">p2_price</span><span class="o">=</span><span class="mi">250</span><span class="p">,</span> <span class="n">p3_pct</span><span class="o">=</span><span class="mf">1.06</span><span class="p">)</span>
+    <span class="n">st</span> <span class="o">=</span> <span class="n">OfferStack</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">300.0</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">95.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">]))</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">clear</span><span class="p">(</span><span class="n">st</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">frr_mw</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">r</span><span class="o">.</span><span class="n">price</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mf">300.0</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="mf">99.0</span> <span class="o">&lt;</span> <span class="n">r</span><span class="o">.</span><span class="n">rpm_cleared</span> <span class="o">&lt;</span> <span class="mf">101.5</span>
+</pre></div></td></tr></table></div>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">&copy; An Bui</div>
+  </footer>
+</body>
+</html>

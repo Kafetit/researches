@@ -1,0 +1,85 @@
+title: "Pinned at the Cap: Data-Center Load, Price Formation and Market Power in PJM's Capacity Auction"
+label: Working paper
+date: 2026-10
+order: 2
+tools: [Python, Market design, Auction modelling, Counterfactual simulation, Market power analysis]
+source: "~/Desktop/researches"
+one_liner: >-
+  Without data-center load growth, PJM's 2028/29 capacity auction would have cleared near $208 per
+  MW-day instead of the $325 cap, about $6.3 billion a year less in charges.
+at_a_glance:
+  question: >-
+    How did the rapid addition of data-center load change price formation and market power in PJM's
+    capacity auction, and what does that imply for the design of PJM's proposed Reliability Backstop
+    Procurement?
+  approach: >-
+    A stylized, region-wide model of PJM's Base Residual Auction built from PJM's published planning
+    parameters and auction results. With the price collar in place it reproduces the three most
+    recent clearing prices exactly, and without the collar it comes within 2.2% of PJM's own
+    simulations. It is then used for counterfactuals, a market-power analysis and simulations of
+    backstop auction formats.
+  findings:
+    - >-
+      Removing data-center load growth lowers the modelled 2028/29 price from $325 to about $208 per
+      MW-day and annual charges by about $6.3 billion (range $4.1–7.6 billion), in line with the
+      independent market monitor's estimate.
+    - >-
+      The price response is strongly nonlinear: beyond about 9.3 GW, each extra GW of data-center
+      load becomes roughly 0.94 GW of reliability shortfall instead of a higher price.
+    - >-
+      The cap also switches off market power: a supplier with 13% of offers could gain up to about
+      $480 million a year by withholding on the sloped part of the demand curve, but nothing at the cap.
+    - >-
+      For the backstop auction, who sells and who pays matter more than the payment rule: uniform-price
+      and pay-as-bid both cost about $329 per MW-day with competitive sellers.
+headline_figure:
+  file: pjm/pjm-datacenter-capacity-study/outputs/figures/fig05_supply_demand_2028.png
+  caption: >-
+    The 2028/29 auction with and without data-center load growth: the actual auction clears at the
+    $325 cap and 6,831 MW short; without data-center growth it clears near $208.
+paper: Bui_2026_Pinned_at_the_Cap.pdf
+figures:
+  - {file: pjm/pjm-datacenter-capacity-study/outputs/figures/fig01_price_history.png, caption: "Figure 1. PJM capacity prices, 2018/19 to 2028/29 delivery years."}
+  - {file: pjm/pjm-datacenter-capacity-study/outputs/figures/fig02_reserve_margin.png, caption: "Figure 2. Procured reserve margin versus the target installed reserve margin."}
+  - {file: pjm/pjm-datacenter-capacity-study/outputs/figures/fig03_datacenter_load.png, caption: "Figure 3. Data-center load in PJM's peak load forecast, by auction."}
+  - {file: pjm/pjm-datacenter-capacity-study/outputs/figures/fig04_backtest.png, caption: "Figure 4. Back-test: clearing prices without the collar, PJM simulations versus the model."}
+  - {file: pjm/pjm-datacenter-capacity-study/outputs/figures/fig06_dc_attribution.png, caption: "Figure 6. Capacity charges attributable to data-center load, compared with the market monitor's estimates."}
+  - {file: pjm/pjm-datacenter-capacity-study/outputs/figures/fig07_price_vs_dc_load.png, caption: "Figure 7. How data-center load moves the 2028/29 auction through three regimes."}
+  - {file: pjm/pjm-datacenter-capacity-study/outputs/figures/fig08_market_power.png, caption: "Figure 8. Market power rises, then disappears behind the price cap."}
+  - {file: pjm/pjm-datacenter-capacity-study/outputs/figures/fig09_backstop_formats.png, caption: "Figure 9. Backstop auction format: cost to consumers under alternative payment rules."}
+  - {file: pjm/pjm-datacenter-capacity-study/outputs/figures/fig10_bill_impacts.png, caption: "Figure 10. Who pays: residential bill impact under each allocation rule."}
+tables:
+  - file: tables/table3_attribution.csv
+    title: "Table 3. Annual auction charges attributable to data-center load (load above embedded levels)"
+    notes: >-
+      Attribution equals modelled charges with data-center load minus charges without it, holding
+      supply fixed. The range spans offer prices from zero to the highest level consistent with PJM's
+      report. Monitor values: Monitoring Analytics; 2027/28 via a secondary source.
+  - file: tables/table2_backtest.csv
+    title: "Table 2. Back-test of the auction model ($/MW-day UCAP)"
+    notes: "Error is the model's no-collar price relative to PJM's no-collar simulation. Sources: PJM; author's model."
+  - file: tables/table4_forecast_risk.csv
+    title: "Table 4. Cost of backstop capacity bought for forecast load that does not appear"
+    notes: >-
+      Assumes the backstop buys 6,831 MW at the simulated competitive price for the full term. Capacity
+      bought for unbuilt load would reduce shortfalls elsewhere, so these figures are an upper bound on
+      waste. Source: author's calculations.
+code:
+  - {file: code/src/model.py, description: "The auction model: demand curve, offer stack and clearing engine"}
+  - {file: code/src/analysis.py, description: "Runs every analysis and writes the figures and tables"}
+  - {file: code/src/what_if.py, description: "Command-line tool to re-run the 2028/29 auction under your own assumptions"}
+  - {file: code/tests/test_model.py, description: "Checks that the model reproduces PJM's actual prices, shortfall and charges"}
+  - {file: code/src/style.py, description: "Chart styling"}
+downloads:
+  - {file: pjm/pjm-datacenter-capacity-study/data/bra_history.csv, label: "Data: auction history 2018/19–2028/29"}
+  - {file: pjm/pjm-datacenter-capacity-study/data/planning_parameters.csv, label: "Data: demand-curve inputs"}
+  - {file: pjm/pjm-datacenter-capacity-study/data/datacenter_load.csv, label: "Data: data-center load by forecast"}
+  - {file: pjm/pjm-datacenter-capacity-study/data/supply_mix_2028_29.csv, label: "Data: 2028/29 supply mix and assumed offer ranges"}
+  - {file: pjm/pjm-datacenter-capacity-study/data/other_inputs.csv, label: "Data: other inputs"}
+  - {file: pjm/pjm-datacenter-capacity-study/data/sources.csv, label: "Sources: citation and URL for every number"}
+data_sources:
+  - {name: "PJM Base Residual Auction reports and planning parameters", url: "https://www.pjm.com/markets-and-operations/rpm"}
+  - {name: "Monitoring Analytics (Independent Market Monitor for PJM)", url: "https://www.monitoringanalytics.com"}
+data_note: >-
+  Every input is compiled from public reports and cited in sources.csv. Offer-price ranges in the
+  supply mix are the author's modelling assumptions.
