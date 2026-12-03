@@ -33,3 +33,8 @@ def test_line_numbers(tmp_path):
 def test_code_css_scoped():
     css = code_css()
     assert ".highlight" in css and len(css) > 200
+
+
+def test_r_lexer_used(tmp_path):
+    html = render_code(write(tmp_path, "s.R", "f <- function(x) {\n  library(ggplot2)\n}\n"))
+    assert '<span class="kr">function</span>' in html or '<span class="k">function</span>' in html

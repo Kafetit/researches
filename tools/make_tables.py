@@ -1,4 +1,4 @@
-"""Build the bonds and PJM papers' tables (paper numbering) from the project's result CSVs.
+"""Build the bonds, PJM and Fed papers' tables (paper numbering) from the project's result CSVs.
 
 Mirrors the formatting in the paper's own exhibit script. Re-runnable.
 """
@@ -10,6 +10,8 @@ BONDS = Path("/Users/Kafe/Desktop/researches/stock bonds research")
 PJM = Path("/Users/Kafe/Desktop/researches/pjm/pjm-datacenter-capacity-study/outputs/tables")
 OUT = REPO / "projects/bonds-stop-hedging/tables"
 PJM_OUT = REPO / "projects/pjm-capacity-auction/tables"
+FED = Path("/Users/Kafe/Desktop/researches/fed forward guidance/study/out")
+FED_OUT = REPO / "projects/fed-forward-guidance/tables"
 
 
 def read(rel):
@@ -117,6 +119,68 @@ def main():
     print("Bonds tables written.")
 
 
+def fed_tables():
+    """Fed paper's Tables 2-5, laid out as printed in the paper."""
+    def rows(name):
+        with open(FED / name, newline="", encoding="utf-8-sig") as f:
+            return list(csv.DictReader(f))
+
+    # Table 2: day type x period; standard deviations on the row below each mean
+    desc = {(r["series"], r["period"][:3], r["day_type"]): r for r in rows("table1_descriptive.csv")}
+    cells = [(p, k) for p in ("Pre", "Pos") for k in ("FOMC", "Data", "Ordinary")]
+    out = [[""] + [f"{'Pre' if p == 'Pre' else 'Post'}: {k}" for p, k in cells]]
+    for s, label in [("a2", "2-year yield"), ("a10", "10-year yield"), ("a3m", "3-month yield")]:
+        out.append([label] + [f"{float(desc[s, p, k]['Mean']):.2f}" for p, k in cells])
+        out.append([""] + [f"({float(desc[s, p, k]['SD']):.2f})" for p, k in cells])
+    out.append(["Number of days"] + [desc["a2", p, k]["N"] for p, k in cells])
+    ratio = {r["period"]: r for r in rows("table2_ratios.csv")}
+    out.append(["2-year, ratio to ordinary day"] + [x for p in ("Pre", "Post") for x in
+               (f"{float(ratio[p]['fomc_ratio']):.2f}", f"{float(ratio[p]['data_ratio']):.2f}", "1.00")])
+    out.append(["2-year, FOMC day relative to data day"] + [x for p in ("Pre", "Post") for x in
+               (f"{float(ratio[p]['fomc_to_data']):.2f}", "", "")])
+    write("table2_day_type.csv", out, FED_OUT)
+
+    # Table 3: "coef*** (se)" cells split into a coefficient row and a standard-error row
+    with open(FED / "table3_regressions.csv", newline="", encoding="utf-8-sig") as f:
+        raw = list(csv.reader(f))
+    by = {r[0]: r[1:] for r in raw[1:]}
+    out = [[""] + raw[0][1:]]
+    for key, label in [("fomc", "FOMC"), ("data", "Data"), ("post", "Post"), ("fomc:post", "FOMC × Post"),
+                       ("data:post", "Data × Post"), ("sep", "SEP meeting"), ("vix_l", "VIX (previous day)"),
+                       ("(Intercept)", "Constant")]:
+        parts = [c.split(" ") if c else ["", ""] for c in by[key]]
+        out.append([label] + [p[0] for p in parts])
+        out.append([""] + [p[1] for p in parts])
+    out.append(["Observations"] + [f"{int(n):,}" for n in by["N"]])
+    out.append(["R²"] + by["R2"])
+    write("table3_regressions.csv", out, FED_OUT)
+
+    # Table 4: permutation tests, with the paper's wording
+    labels = ["FOMC days, exact, all 3-meeting sets, 2022 to April 2026",
+              "Data days, 50,000 random draws, 2022 to June 2026",
+              "Data days, exact, January to June 2026 only",
+              "Placebo FOMC days, June to September 2025"]
+    out = [["Test", "Post mean", "Pre mean", "Post events", "p-value", "Direction of p-value"]]
+    for label, r in zip(labels, rows("table4_permutation.csv"), strict=True):
+        side = r["direction"].replace("<=", "≤").replace(">=", "≥")
+        out.append([label, f"{float(r['post_mean_AR']):.2f}", f"{float(r['pre_mean_AR']):.2f}", r["n_post"],
+                    f"{float(r['p_value']):.3f}", side[0].upper() + side[1:]])
+    write("table4_permutation.csv", out, FED_OUT)
+
+    # Table 5: secondary checks on FOMC days
+    pre, post = rows("table5_secondary.csv")
+    out = [["Measure", "With guidance (35 meetings)", "Without guidance (3 meetings)"]]
+    for key, label in [("drift_abs", "|2-year change| over the 5 days before the meeting (bp)"),
+                       ("day_abs", "|2-year change| on the meeting day (bp)"),
+                       ("share_on_day", "Share of the move that happened on the day"),
+                       ("a3m", "|3-month change| on the meeting day (bp)"),
+                       ("same_sign", "Share of meetings with yields and stocks moving in the same direction")]:
+        out.append([label, f"{float(pre[key]):.2f}", f"{float(post[key]):.2f}"])
+    write("table5_secondary.csv", out, FED_OUT)
+    print("Fed tables written.")
+
+
 if __name__ == "__main__":
     main()
     pjm_tables()
+    fed_tables()

@@ -1,0 +1,81 @@
+title: "Off the Script: Treasury Yield Reactions after the Fed Dropped Forward Guidance"
+label: Working paper
+date: 2026-12
+order: 1
+tools: [R, Event study, Difference-in-differences, Newey-West, Permutation tests]
+source: "~/Desktop/researches/fed forward guidance"
+one_liner: >-
+  When the Warsh FOMC dropped forward guidance in June 2026, Treasury markets did not turn their
+  attention from the Fed to the data: CPI and jobs days got quieter, and FOMC days did not.
+at_a_glance:
+  question: >-
+    Did dropping forward guidance shift the Treasury market's attention from FOMC announcements to
+    macroeconomic data releases?
+  approach: >-
+    An event study of daily Treasury yields from January 2022 to October 16, 2026. Absolute yield
+    changes on FOMC days, CPI and jobs report days and ordinary days are compared before and after
+    June 17, 2026 in a difference-in-differences regression with Newey-West standard errors, backed
+    by exact and Monte Carlo permutation tests, a placebo date and a check on the longer-run trend.
+  findings:
+    - >-
+      The treatment is visible in the text: the three statements since June 17 have no guidance
+      language and average 156 words, against 291 before.
+    - >-
+      Data days got quieter, not louder: the 2-year yield moved 4.6 bp on CPI and jobs days after
+      June 17 against 9.3 bp before, a regression drop of 3.90 bp (standard error 0.94).
+    - >-
+      That drop predates the policy change: data-day moves fell from 15.4 bp in early 2023 to 4.6 bp
+      in early 2026, and against that recent baseline the change is close to zero (−0.52 bp, SE 1.06).
+    - >-
+      FOMC days did not lose importance (8.7 bp against 8.1 bp, about the 76th percentile of
+      pre-period meeting sets); only the 3-month yield moved more on event days. With three meetings
+      this is an early, low-powered test.
+headline_figure:
+  file: study/fig/fig3_daytype.png
+  caption: >-
+    Mean absolute daily change in the 2-year yield by day type, before and after guidance was
+    dropped: CPI and jobs days fell from 9.3 to 4.6 bp, FOMC days did not get quieter.
+paper: Bui_2026_Off_the_Script.pdf
+figures:
+  - {file: study/fig/fig1_statements.png, caption: "Figure 1. Words in each FOMC statement, January 2022 to September 2026."}
+  - {file: study/fig/fig2_yield.png, caption: "Figure 2. The 2-year Treasury yield, January 2022 to October 2026."}
+  - {file: study/fig/fig4_fomc_ar.png, caption: "Figure 4. Abnormal volatility ratio of every FOMC meeting."}
+  - {file: study/fig/fig5_permutation.png, caption: "Figure 5. Permutation tests for the post-June abnormal volatility ratios."}
+  - {file: study/fig/fig6_drift.png, caption: "Figure 6. Pre-meeting drift versus the announcement-day move."}
+  - {file: study/fig/fig7_trend.png, caption: "Figure 7. Mean absolute daily change in the 2-year yield, by half-year and day type."}
+tables:
+  - file: tables/table3_regressions.csv
+    title: "Table 3. Difference-in-differences regressions of absolute daily yield changes"
+    notes: >-
+      The dependent variable is the absolute daily change in the yield named in the column heading, in
+      basis points. Newey-West standard errors with five lags in parentheses. *** p<0.01, ** p<0.05,
+      * p<0.1. Column (5) keeps only 2022 and the post period. Column (6) is a placebo with the
+      treatment date set to June 18, 2025. Column (7) keeps only January 1 to October 16, 2026.
+  - file: tables/table2_day_type.csv
+    title: "Table 2. Mean absolute daily yield change by day type and period (basis points)"
+    notes: >-
+      Standard deviations in parentheses. Data days are CPI or Employment Situation release days. Pre
+      period: January 3, 2022 to June 16, 2026; post period: June 17 to October 16, 2026. Source: FRED
+      (DGS2, DGS10, DGS3MO); author's calculations.
+  - file: tables/table4_permutation.csv
+    title: "Table 4. Permutation tests of the abnormal volatility ratio (2-year yield)"
+    notes: >-
+      The ratio is the absolute 2-year change on the event day divided by the mean absolute change on
+      ordinary days within 30 trading days on either side. Each p-value is the share of same-sized
+      sets of pre-period events whose average lies on the stated side of the post-period average.
+  - file: tables/table5_secondary.csv
+    title: "Table 5. Secondary checks on FOMC days"
+    notes: >-
+      Averages across meetings. The share on the day equals the absolute meeting-day change divided by
+      the sum of the absolute five-day drift and the absolute meeting-day change. Sources: FRED (DGS2,
+      DGS3MO, SP500); author's calculations.
+code:
+  - {file: code/warsh_fg_study.R, description: "The full analysis: event calendar, regressions, permutation tests, figures and tables"}
+data_sources:
+  - {name: "FRED: Treasury yields (DGS2, DGS3MO, DGS10), S&P 500 (SP500) and VIX (VIXCLS)", url: "https://fred.stlouisfed.org"}
+  - {name: "ALFRED: CPI and payroll release dates (CPIAUCSL, PAYEMS vintages)", url: "https://alfred.stlouisfed.org"}
+  - {name: "Federal Reserve Board: FOMC meeting calendars and statements", url: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"}
+data_note: >-
+  Data not redistributed. All inputs are public; the S&P 500 and VIX series are licensed to FRED by
+  their providers, so the data file is not posted here. Download the series from the links below and
+  run warsh_fg_study.R to rebuild every table and figure.

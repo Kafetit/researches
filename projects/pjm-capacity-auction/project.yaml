@@ -1,7 +1,7 @@
 title: "Pinned at the Cap: Data-Center Load, Price Formation and Market Power in PJM's Capacity Auction"
 label: Working paper
 date: 2026-10
-order: 2
+order: 3
 tools: [Python, Market design, Auction modelling, Counterfactual simulation, Market power analysis]
 source: "~/Desktop/researches"
 one_liner: >-
@@ -37,7 +37,7 @@ headline_figure:
   caption: >-
     The 2028/29 auction with and without data-center load growth: the actual auction clears at the
     $325 cap and 6,831 MW short; without data-center growth it clears near $208.
-paper: Bui_2026_Pinned_at_the_Cap.pdf
+paper: pjm/Bui_2026_Pinned_at_the_Cap.pdf
 figures:
   - {file: pjm/pjm-datacenter-capacity-study/outputs/figures/fig01_price_history.png, caption: "Figure 1. PJM capacity prices, 2018/19 to 2028/29 delivery years."}
   - {file: pjm/pjm-datacenter-capacity-study/outputs/figures/fig02_reserve_margin.png, caption: "Figure 2. Procured reserve margin versus the target installed reserve margin."}

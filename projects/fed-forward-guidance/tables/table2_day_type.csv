@@ -1,0 +1,10 @@
+,Pre: FOMC,Pre: Data,Pre: Ordinary,Post: FOMC,Post: Data,Post: Ordinary
+2-year yield,8.06,9.30,4.61,8.67,4.62,4.00
+,(6.18),(7.25),(4.47),(5.69),(2.20),(3.14)
+10-year yield,5.97,7.24,4.73,4.33,2.38,3.89
+,(4.04),(5.27),(3.74),(2.89),(1.41),(2.80)
+3-month yield,2.17,2.30,2.13,4.67,3.25,1.88
+,(2.81),(2.91),(3.21),(2.08),(1.83),(1.78)
+Number of days,35,105,973,3,8,73
+"2-year, ratio to ordinary day",1.75,2.02,1.00,2.17,1.16,1.00
+"2-year, FOMC day relative to data day",0.87,,,1.87,,

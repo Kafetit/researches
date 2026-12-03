@@ -22,11 +22,13 @@ def out(tmp_path_factory):
 
 def test_real_build_succeeds(out):
     pages = sorted(p.parent.name for p in (out / "projects").glob("*/index.html"))
-    assert pages == ["bonds-stop-hedging", "external-debt-market-cap", "intel-initiation", "pjm-capacity-auction"]
+    assert pages == ["bonds-stop-hedging", "external-debt-market-cap", "fed-forward-guidance", "intel-initiation",
+                     "pjm-capacity-auction"]
 
 
 def test_no_working_material_published(out):
-    banned = ["00_planning", "01_literature", "research_log", "previous_drafts", "02_data", ".dta", "readme"]
+    banned = ["00_planning", "01_literature", "research_log", "previous_drafts", "02_data", ".dta", "readme",
+              "fred.csv", "replication", "events.csv"]
     for p in out.rglob("*"):
         rel = str(p.relative_to(out)).lower()
         assert not any(b in rel for b in banned), rel
@@ -108,5 +110,33 @@ def test_pjm_tables_match_paper():
 def test_home_order_newest_research_first(out):
     html = (out / "index.html").read_text()
     pos = [html.index(f"projects/{s}/index.html") for s in
-           ["bonds-stop-hedging", "pjm-capacity-auction", "intel-initiation", "external-debt-market-cap"]]
+           ["fed-forward-guidance", "bonds-stop-hedging", "pjm-capacity-auction", "intel-initiation",
+            "external-debt-market-cap"]]
     assert pos == sorted(pos)
+
+
+def test_fed_project_published(out):
+    d = out / "projects/fed-forward-guidance"
+    html = (d / "index.html").read_text()
+    for s in ["Off the Script", "Working paper", "3.90", "Data not redistributed"]:
+        assert s in html, s
+    files = {p.name for p in (d / "files").iterdir()}
+    assert "bui_2026_off_the_script.pdf" in files
+    assert not any(n.endswith((".docx", ".zip", ".csv")) for n in files)
+    assert (d / "code/warsh_fg_study.r.html").exists()
+
+
+def test_fed_tables_match_paper():
+    t = ROOT / "projects/fed-forward-guidance/tables"
+    desc = list(csv.reader(open(t / "table2_day_type.csv")))
+    assert desc[1] == ["2-year yield", "8.06", "9.30", "4.61", "8.67", "4.62", "4.00"]
+    assert desc[2] == ["", "(6.18)", "(7.25)", "(4.47)", "(5.69)", "(2.20)", "(3.14)"]
+    assert desc[-1] == ["2-year, FOMC day relative to data day", "0.87", "", "", "1.87", "", ""]
+    rows = list(csv.reader(open(t / "table3_regressions.csv")))
+    reg = {r[0]: i for i, r in enumerate(rows) if r[0]}
+    i = reg["Data × Post"]
+    assert rows[i][2] == "-3.90***" and rows[i + 1][2] == "(0.94)"
+    assert rows[reg["Observations"]][1:] == ["1,197", "1,195", "1,195", "1,195", "333", "947", "198"]
+    assert rows[reg["SEP meeting"]][1] == "" and rows[reg["SEP meeting"] + 1][1] == ""
+    perm = list(csv.reader(open(t / "table4_permutation.csv")))
+    assert perm[3][1:5] == ["1.18", "1.37", "8", "0.810"]

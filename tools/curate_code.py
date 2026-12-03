@@ -11,6 +11,7 @@ BONDS = Path("/Users/Kafe/Desktop/researches/stock bonds research")
 INTEL = Path("/Users/Kafe/Desktop/researches/Intel_Equity_Research_Project")
 EC204 = Path("/Users/Kafe/Desktop/EC 204/research paper (final)")
 PJM = Path("/Users/Kafe/Desktop/researches/pjm/pjm-datacenter-capacity-study")
+FED = Path("/Users/Kafe/Desktop/researches/fed forward guidance")
 
 BONDS_SKIP = {"build_paper.py", "build_exhibits_docx.py", "captions.py"}
 INTEL_FILES = {
@@ -75,6 +76,8 @@ def main() -> None:
     for f in ["src/model.py", "src/analysis.py", "src/what_if.py", "src/style.py", "tests/test_model.py"]:
         (out / Path(f).parent).mkdir(exist_ok=True)
         (out / f).write_text(reword((PJM / f).read_text(encoding="utf-8")), encoding="utf-8")
+    out = fresh(REPO / "projects/fed-forward-guidance/code")
+    shutil.copy2(FED / "warsh_fg_study.R", out / "warsh_fg_study.R")
     print("Curated code copied.")
 
 

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Off the Script: Treasury Yield Reactions after the Fed Dropped Forward Guidance | An Bui</title>
+  <meta name="description" content="When the Warsh FOMC dropped forward guidance in June 2026, Treasury markets did not turn their attention from the Fed to the data: CPI and jobs days got quieter, and FOMC days did not.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../static/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="../../index.html">An Bui</a>
+      <nav><a href="../../index.html#projects">Research</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+<p class="back"><a href="../../index.html#projects">&larr; All projects</a></p>
+<article class="project">
+  <header class="project-header">
+    <p class="meta"><span class="badge">Working paper</span><span>2026-12</span><span>R · Event study · Difference-in-differences · Newey-West · Permutation tests</span></p>
+    <h1>Off the Script: Treasury Yield Reactions after the Fed Dropped Forward Guidance</h1>
+    <p class="lede">When the Warsh FOMC dropped forward guidance in June 2026, Treasury markets did not turn their attention from the Fed to the data: CPI and jobs days got quieter, and FOMC days did not.</p>
+    <p class="actions">
+      <a class="btn btn-primary" href="files/bui_2026_off_the_script.pdf" target="_blank" rel="noopener">Read the paper (PDF)</a>
+<a class="btn" href="#code">Code</a>    </p>
+  </header>
+
+  <section id="glance" class="glance">
+    <h2 class="section-title">At a glance</h2>
+    <div class="glance-grid">
+      <div class="glance-text">
+        <dl>
+          <dt>Question</dt><dd>Did dropping forward guidance shift the Treasury market&#39;s attention from FOMC announcements to macroeconomic data releases?</dd>
+          <dt>Approach</dt><dd>An event study of daily Treasury yields from January 2022 to October 16, 2026. Absolute yield changes on FOMC days, CPI and jobs report days and ordinary days are compared before and after June 17, 2026 in a difference-in-differences regression with Newey-West standard errors, backed by exact and Monte Carlo permutation tests, a placebo date and a check on the longer-run trend.</dd>
+        </dl>
+        <h3>Key findings</h3>
+        <ul class="findings">
+<li>The treatment is visible in the text: the three statements since June 17 have no guidance language and average 156 words, against 291 before.</li><li>Data days got quieter, not louder: the 2-year yield moved 4.6 bp on CPI and jobs days after June 17 against 9.3 bp before, a regression drop of 3.90 bp (standard error 0.94).</li><li>That drop predates the policy change: data-day moves fell from 15.4 bp in early 2023 to 4.6 bp in early 2026, and against that recent baseline the change is close to zero (−0.52 bp, SE 1.06).</li><li>FOMC days did not lose importance (8.7 bp against 8.1 bp, about the 76th percentile of pre-period meeting sets); only the 3-month yield moved more on event days. With three meetings this is an early, low-powered test.</li>        </ul>
+      </div>
+      <figure class="headline-figure">
+        <a href="files/fig3_daytype.png" class="zoom"><img src="files/fig3_daytype.png" alt="Mean absolute daily change in the 2-year yield by day type, before and after guidance was dropped: CPI and jobs days fell from 9.3 to 4.6 bp, FOMC days did not get quieter."></a>
+<figcaption>Mean absolute daily change in the 2-year yield by day type, before and after guidance was dropped: CPI and jobs days fell from 9.3 to 4.6 bp, FOMC days did not get quieter.</figcaption>      </figure>
+    </div>
+  </section>
+
+  <section id="figures">
+    <h2 class="section-title">Figures</h2>
+    <div class="gallery">
+      <figure>
+        <a href="files/fig1_statements.png" class="zoom"><img src="files/fig1_statements.png" alt="Figure 1. Words in each FOMC statement, January 2022 to September 2026." loading="lazy"></a>
+<figcaption>Figure 1. Words in each FOMC statement, January 2022 to September 2026.</figcaption>      </figure>
+      <figure>
+        <a href="files/fig2_yield.png" class="zoom"><img src="files/fig2_yield.png" alt="Figure 2. The 2-year Treasury yield, January 2022 to October 2026." loading="lazy"></a>
+<figcaption>Figure 2. The 2-year Treasury yield, January 2022 to October 2026.</figcaption>      </figure>
+      <figure>
+        <a href="files/fig4_fomc_ar.png" class="zoom"><img src="files/fig4_fomc_ar.png" alt="Figure 4. Abnormal volatility ratio of every FOMC meeting." loading="lazy"></a>
+<figcaption>Figure 4. Abnormal volatility ratio of every FOMC meeting.</figcaption>      </figure>
+      <figure>
+        <a href="files/fig5_permutation.png" class="zoom"><img src="files/fig5_permutation.png" alt="Figure 5. Permutation tests for the post-June abnormal volatility ratios." loading="lazy"></a>
+<figcaption>Figure 5. Permutation tests for the post-June abnormal volatility ratios.</figcaption>      </figure>
+      <figure>
+        <a href="files/fig6_drift.png" class="zoom"><img src="files/fig6_drift.png" alt="Figure 6. Pre-meeting drift versus the announcement-day move." loading="lazy"></a>
+<figcaption>Figure 6. Pre-meeting drift versus the announcement-day move.</figcaption>      </figure>
+      <figure>
+        <a href="files/fig7_trend.png" class="zoom"><img src="files/fig7_trend.png" alt="Figure 7. Mean absolute daily change in the 2-year yield, by half-year and day type." loading="lazy"></a>
+<figcaption>Figure 7. Mean absolute daily change in the 2-year yield, by half-year and day type.</figcaption>      </figure>
+    </div>
+  </section>
+
+  <section id="tables">
+    <h2 class="section-title">Tables</h2>
+<figure class="table"><figcaption>Table 3. Difference-in-differences regressions of absolute daily yield changes</figcaption><div class="table-scroll"><table><thead><tr><th scope="col"></th><th scope="col">(1) 2y base</th><th scope="col">(2) 2y controls</th><th scope="col">(3) 10y</th><th scope="col">(4) 3m</th><th scope="col">(5) 2y vs 2022</th><th scope="col">(6) 2y placebo 2025</th><th scope="col">(7) 2y vs H1 2026</th></tr></thead><tbody><tr><th scope="row">FOMC</th><td class="num">3.31***</td><td class="num">2.52***</td><td class="num">1.25</td><td class="num">-0.29</td><td class="num">2.49*</td><td class="num">2.60***</td><td class="num">1.47</td></tr><tr class="se"><th scope="row"></th><td class="num">(1.03)</td><td class="num">(0.85)</td><td class="num">(0.80)</td><td class="num">(0.57)</td><td class="num">(1.36)</td><td class="num">(1.00)</td><td class="num">(1.65)</td></tr><tr><th scope="row">Data</th><td class="num">4.62***</td><td class="num">4.56***</td><td class="num">2.46***</td><td class="num">0.12</td><td class="num">5.09***</td><td class="num">5.15***</td><td class="num">1.17</td></tr><tr class="se"><th scope="row"></th><td class="num">(0.70)</td><td class="num">(0.70)</td><td class="num">(0.51)</td><td class="num">(0.28)</td><td class="num">(1.69)</td><td class="num">(0.79)</td><td class="num">(0.85)</td></tr><tr><th scope="row">Post</th><td class="num">-0.62</td><td class="num">-0.20</td><td class="num">-0.45</td><td class="num">0.16</td><td class="num">-0.29</td><td class="num">-1.29***</td><td class="num">0.94*</td></tr><tr class="se"><th scope="row"></th><td class="num">(0.38)</td><td class="num">(0.38)</td><td class="num">(0.31)</td><td class="num">(0.25)</td><td class="num">(0.73)</td><td class="num">(0.38)</td><td class="num">(0.48)</td></tr><tr><th scope="row">FOMC × Post</th><td class="num">1.36</td><td class="num">0.99</td><td class="num">-0.77</td><td class="num">2.54**</td><td class="num">0.11</td><td class="num">-4.28</td><td class="num">0.06</td></tr><tr class="se"><th scope="row"></th><td class="num">(2.89)</td><td class="num">(2.78)</td><td class="num">(1.60)</td><td class="num">(1.20)</td><td class="num">(3.47)</td><td class="num">(3.21)</td><td class="num">(2.18)</td></tr><tr><th scope="row">Data × Post</th><td class="num">-3.99***</td><td class="num">-3.90***</td><td class="num">-3.95***</td><td class="num">1.28**</td><td class="num">-4.43**</td><td class="num">0.51</td><td class="num">-0.52</td></tr><tr class="se"><th scope="row"></th><td class="num">(0.95)</td><td class="num">(0.94)</td><td class="num">(0.75)</td><td class="num">(0.60)</td><td class="num">(1.81)</td><td class="num">(3.29)</td><td class="num">(1.06)</td></tr><tr><th scope="row">SEP meeting</th><td></td><td class="num">1.52</td><td class="num">-0.26</td><td class="num">0.60</td><td class="num">2.89</td><td class="num">1.68</td><td class="num">4.53**</td></tr><tr class="se"><th scope="row"></th><td></td><td class="num">(1.98)</td><td class="num">(1.28)</td><td class="num">(0.85)</td><td class="num">(3.48)</td><td class="num">(2.39)</td><td class="num">(2.15)</td></tr><tr><th scope="row">VIX (previous day)</th><td></td><td class="num">0.14***</td><td class="num">0.13***</td><td class="num">0.13***</td><td class="num">0.13*</td><td class="num">0.13***</td><td class="num">0.11</td></tr><tr class="se"><th scope="row"></th><td></td><td class="num">(0.03)</td><td class="num">(0.03)</td><td class="num">(0.03)</td><td class="num">(0.07)</td><td class="num">(0.03)</td><td class="num">(0.09)</td></tr><tr><th scope="row">Constant</th><td class="num">4.62***</td><td class="num">1.92***</td><td class="num">2.21***</td><td class="num">-0.46</td><td class="num">2.17</td><td class="num">2.57***</td><td class="num">1.22</td></tr><tr class="se"><th scope="row"></th><td class="num">(0.19)</td><td class="num">(0.59)</td><td class="num">(0.52)</td><td class="num">(0.53)</td><td class="num">(1.81)</td><td class="num">(0.61)</td><td class="num">(1.66)</td></tr><tr><th scope="row">Observations</th><td class="num">1,197</td><td class="num">1,195</td><td class="num">1,195</td><td class="num">1,195</td><td class="num">333</td><td class="num">947</td><td class="num">198</td></tr><tr><th scope="row">R²</th><td class="num">0.084</td><td class="num">0.107</td><td class="num">0.073</td><td class="num">0.057</td><td class="num">0.129</td><td class="num">0.123</td><td class="num">0.090</td></tr></tbody></table></div><p class="table-notes">The dependent variable is the absolute daily change in the yield named in the column heading, in basis points. Newey-West standard errors with five lags in parentheses. *** p&lt;0.01, ** p&lt;0.05, * p&lt;0.1. Column (5) keeps only 2022 and the post period. Column (6) is a placebo with the treatment date set to June 18, 2025. Column (7) keeps only January 1 to October 16, 2026.</p></figure><figure class="table"><figcaption>Table 2. Mean absolute daily yield change by day type and period (basis points)</figcaption><div class="table-scroll"><table><thead><tr><th scope="col"></th><th scope="col">Pre: FOMC</th><th scope="col">Pre: Data</th><th scope="col">Pre: Ordinary</th><th scope="col">Post: FOMC</th><th scope="col">Post: Data</th><th scope="col">Post: Ordinary</th></tr></thead><tbody><tr><th scope="row">2-year yield</th><td class="num">8.06</td><td class="num">9.30</td><td class="num">4.61</td><td class="num">8.67</td><td class="num">4.62</td><td class="num">4.00</td></tr><tr class="se"><th scope="row"></th><td class="num">(6.18)</td><td class="num">(7.25)</td><td class="num">(4.47)</td><td class="num">(5.69)</td><td class="num">(2.20)</td><td class="num">(3.14)</td></tr><tr><th scope="row">10-year yield</th><td class="num">5.97</td><td class="num">7.24</td><td class="num">4.73</td><td class="num">4.33</td><td class="num">2.38</td><td class="num">3.89</td></tr><tr class="se"><th scope="row"></th><td class="num">(4.04)</td><td class="num">(5.27)</td><td class="num">(3.74)</td><td class="num">(2.89)</td><td class="num">(1.41)</td><td class="num">(2.80)</td></tr><tr><th scope="row">3-month yield</th><td class="num">2.17</td><td class="num">2.30</td><td class="num">2.13</td><td class="num">4.67</td><td class="num">3.25</td><td class="num">1.88</td></tr><tr class="se"><th scope="row"></th><td class="num">(2.81)</td><td class="num">(2.91)</td><td class="num">(3.21)</td><td class="num">(2.08)</td><td class="num">(1.83)</td><td class="num">(1.78)</td></tr><tr><th scope="row">Number of days</th><td class="num">35</td><td class="num">105</td><td class="num">973</td><td class="num">3</td><td class="num">8</td><td class="num">73</td></tr><tr><th scope="row">2-year, ratio to ordinary day</th><td class="num">1.75</td><td class="num">2.02</td><td class="num">1.00</td><td class="num">2.17</td><td class="num">1.16</td><td class="num">1.00</td></tr><tr><th scope="row">2-year, FOMC day relative to data day</th><td class="num">0.87</td><td></td><td></td><td class="num">1.87</td><td></td><td></td></tr></tbody></table></div><p class="table-notes">Standard deviations in parentheses. Data days are CPI or Employment Situation release days. Pre period: January 3, 2022 to June 16, 2026; post period: June 17 to October 16, 2026. Source: FRED (DGS2, DGS10, DGS3MO); author&#x27;s calculations.</p></figure>    <details class="more-tables">
+      <summary>More tables (2)</summary>
+<figure class="table"><figcaption>Table 4. Permutation tests of the abnormal volatility ratio (2-year yield)</figcaption><div class="table-scroll"><table><thead><tr><th scope="col">Test</th><th scope="col">Post mean</th><th scope="col">Pre mean</th><th scope="col">Post events</th><th scope="col">p-value</th><th scope="col">Direction of p-value</th></tr></thead><tbody><tr><th scope="row">FOMC days, exact, all 3-meeting sets, 2022 to April 2026</th><td class="num">2.20</td><td class="num">1.76</td><td class="num">3</td><td class="num">0.761</td><td>Share of pre sets with mean ≤ post</td></tr><tr><th scope="row">Data days, 50,000 random draws, 2022 to June 2026</th><td class="num">1.18</td><td class="num">2.02</td><td class="num">8</td><td class="num">0.959</td><td>Share of pre draws with mean ≥ post</td></tr><tr><th scope="row">Data days, exact, January to June 2026 only</th><td class="num">1.18</td><td class="num">1.37</td><td class="num">8</td><td class="num">0.810</td><td>Share of pre sets with mean ≥ post</td></tr><tr><th scope="row">Placebo FOMC days, June to September 2025</th><td class="num">0.92</td><td class="num">1.70</td><td class="num">3</td><td class="num">0.082</td><td>Share of pre sets with mean ≤ placebo</td></tr></tbody></table></div><p class="table-notes">The ratio is the absolute 2-year change on the event day divided by the mean absolute change on ordinary days within 30 trading days on either side. Each p-value is the share of same-sized sets of pre-period events whose average lies on the stated side of the post-period average.</p></figure><figure class="table"><figcaption>Table 5. Secondary checks on FOMC days</figcaption><div class="table-scroll"><table><thead><tr><th scope="col">Measure</th><th scope="col">With guidance (35 meetings)</th><th scope="col">Without guidance (3 meetings)</th></tr></thead><tbody><tr><th scope="row">|2-year change| over the 5 days before the meeting (bp)</th><td class="num">11.80</td><td class="num">12.00</td></tr><tr><th scope="row">|2-year change| on the meeting day (bp)</th><td class="num">8.06</td><td class="num">8.67</td></tr><tr><th scope="row">Share of the move that happened on the day</th><td class="num">0.43</td><td class="num">0.62</td></tr><tr><th scope="row">|3-month change| on the meeting day (bp)</th><td class="num">2.17</td><td class="num">4.67</td></tr><tr><th scope="row">Share of meetings with yields and stocks moving in the same direction</th><td class="num">0.17</td><td class="num">0.33</td></tr></tbody></table></div><p class="table-notes">Averages across meetings. The share on the day equals the absolute meeting-day change divided by the sum of the absolute five-day drift and the absolute meeting-day change. Sources: FRED (DGS2, DGS3MO, SP500); author&#x27;s calculations.</p></figure>    </details>
+  </section>
+
+  <section id="code">
+    <h2 class="section-title">Code</h2>
+    <ul class="code-list">
+      <li><a href="code/warsh_fg_study.r.html"><code>warsh_fg_study.R</code></a><span>The full analysis: event calendar, regressions, permutation tests, figures and tables</span></li>
+    </ul>
+  </section>
+
+
+  <section id="data">
+    <h2 class="section-title">Data</h2>
+<p>Data not redistributed. All inputs are public; the S&amp;P 500 and VIX series are licensed to FRED by their providers, so the data file is not posted here. Download the series from the links below and run warsh_fg_study.R to rebuild every table and figure.</p>    <ul class="sources"><li><a href="https://fred.stlouisfed.org" target="_blank" rel="noopener">FRED: Treasury yields (DGS2, DGS3MO, DGS10), S&amp;P 500 (SP500) and VIX (VIXCLS)</a></li><li><a href="https://alfred.stlouisfed.org" target="_blank" rel="noopener">ALFRED: CPI and payroll release dates (CPIAUCSL, PAYEMS vintages)</a></li><li><a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener">Federal Reserve Board: FOMC meeting calendars and statements</a></li></ul>
+  </section>
+
+
+  <nav class="pager">
+<span></span><a href="../bonds-stop-hedging/index.html" class="next"><span>Next</span>When Bonds Stop Hedging: Inflation and the Stock-Bond Correlation, 1962–2026</a>  </nav>
+</article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">&copy; An Bui</div>
+  </footer>
+<script src="../../static/lightbox.js" defer></script></body>
+</html>

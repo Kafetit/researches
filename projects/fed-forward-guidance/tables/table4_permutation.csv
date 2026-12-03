@@ -1,0 +1,5 @@
+Test,Post mean,Pre mean,Post events,p-value,Direction of p-value
+"FOMC days, exact, all 3-meeting sets, 2022 to April 2026",2.20,1.76,3,0.761,Share of pre sets with mean ≤ post
+"Data days, 50,000 random draws, 2022 to June 2026",1.18,2.02,8,0.959,Share of pre draws with mean ≥ post
+"Data days, exact, January to June 2026 only",1.18,1.37,8,0.810,Share of pre sets with mean ≥ post
+"Placebo FOMC days, June to September 2025",0.92,1.70,3,0.082,Share of pre sets with mean ≤ placebo

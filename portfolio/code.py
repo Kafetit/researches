@@ -5,7 +5,7 @@ from pathlib import Path
 
 from pygments import highlight
 from pygments.formatters import HtmlFormatter
-from pygments.lexers import JavascriptLexer, JsonLexer, PythonLexer, StataLexer, TextLexer
+from pygments.lexers import JavascriptLexer, JsonLexer, PythonLexer, SLexer, StataLexer, TextLexer
 
 _LEXERS = {
     ".py": PythonLexer,
@@ -13,6 +13,7 @@ _LEXERS = {
     ".ado": StataLexer,
     ".js": JavascriptLexer,
     ".json": JsonLexer,
+    ".r": SLexer,
 }
 _STYLE = "friendly"
 

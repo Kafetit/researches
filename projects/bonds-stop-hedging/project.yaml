@@ -1,7 +1,7 @@
 title: "When Bonds Stop Hedging: Inflation and the Stock-Bond Correlation, 1962–2026"
 label: Working paper
 date: 2026-11
-order: 1
+order: 2
 tools: [Python, pandas, statsmodels, arch, Threshold regression, DCC-GARCH, Markov switching]
 source: "~/Desktop/researches/stock bonds research"
 one_liner: >-
